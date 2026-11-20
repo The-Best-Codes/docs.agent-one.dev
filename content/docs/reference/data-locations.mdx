@@ -7,7 +7,7 @@ AgentOne stores everything on your computer, in folders named after its app ID, 
 
 ## App Data
 
-Your chats, the extension list, and scheduled agents are stored here:
+Your chats and scheduled agents are stored here:
 
 | OS      | Folder                                         |
 | ------- | ---------------------------------------------- |
@@ -15,11 +15,10 @@ Your chats, the extension list, and scheduled agents are stored here:
 | Windows | `%APPDATA%\dev.agent-one\`                     |
 | Linux   | `~/.config/dev.agent-one/`                     |
 
-| File              | Contains                                                                  |
-| ----------------- | ------------------------------------------------------------------------- |
-| `agent-one.db`    | Your chats, their search index, and your [projects](/docs/chats/projects) |
-| `mcp-registry.db` | The downloaded extension list                                             |
-| `crons.json`      | Your [scheduled agents](/docs/agent/scheduled-agents)                     |
+| File           | Contains                                                                  |
+| -------------- | ------------------------------------------------------------------------- |
+| `agent-one.db` | Your chats, their search index, and your [projects](/docs/chats/projects) |
+| `crons.json`   | Your [scheduled agents](/docs/agent/scheduled-agents)                     |
 
 The downloaded [model list](/docs/models/model-metadata) (`model-directory.json`), custom fonts (`custom-fonts/`), and custom chat backgrounds (`chat-backgrounds/`) are stored in the app's local data folder. On macOS that's the same folder as above. On Windows it's `%LOCALAPPDATA%\dev.agent-one\`, and on Linux `~/.local/share/dev.agent-one/`.
 
@@ -29,7 +28,7 @@ Most settings, including your lists of [instruction files](/docs/chats/personali
 
 ## API Keys
 
-API keys and your sign-in token are stored in your system's secure credential store:
+API keys, your sign-in token, and your [encrypted sync](/docs/account/sync-and-privacy#sync-your-api-keys-and-providers) key are stored in your system's secure credential store:
 
 | OS      | Store                                     |
 | ------- | ----------------------------------------- |

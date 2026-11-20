@@ -11,34 +11,36 @@ description: Install the Linear extension, sign in, and manage issues by chattin
 
     ### Find the extension
 
-    Open the account menu, click **Extensions**, and search for `linear`. Look for the official one, published as `app.linear/linear`, and click **Install**.
+    Go to [agent-one.dev/extensions](https://www.agent-one.dev/extensions), search for `linear`, and open **Linear**. Then click **Install in AgentOne**.
+
+    ![Linear's page on agent-one.dev, with an Install in AgentOne button.](/images/docs/extensions/website-install.png)
 
 </Step>
 <Step>
 
     ### Install it
 
-    Linear's extension is a remote extension, so AgentOne fills in everything for you.
+    AgentOne opens with an install window. Linear's extension connects online, so there's nothing to fill in.
 
-    ![Installing Linear: Install method HTTP, with the name and URL filled in.](/images/docs/extensions/install-remote.png)
+    ![The Install Linear window. It says the extension connects online and that you'll be asked to sign in after it's installed.](/images/docs/extensions/install-remote.png)
 
-    Click **Install**.
+    Click **Install**. AgentOne opens Linear's page in **Extensions**.
 
 </Step>
 <Step>
 
     ### Sign in to Linear
 
-    The extension's status says **Authentication required to load tools**. Click **Advanced**, then **Connect**. Your browser opens Linear's sign-in page. Sign in, approve access for AgentOne, and come back.
+    The extension's status says **Sign-in needed**. Next to **Account**, click **Connect**. Your browser opens Linear's sign-in page. Sign in, approve access for AgentOne, and come back.
 
-    Once you're connected, the status changes to **Loaded successfully** with a number of tools.
+    Once you're connected, the status changes to **Connected** with a number of tools.
 
 </Step>
 <Step>
 
     ### Decide what needs approval
 
-    By default, extension tools run without asking. For an app where AgentOne can make changes, you may want approval for anything that edits or deletes. In **Advanced**, open **Per-tool approvals** and set those tools to **Approval required**, or turn on **Require Approval By Default**. Click **Save changes**.
+    By default, AgentOne asks before it runs an extension's tools, unless [Auto mode](/docs/agent/auto-mode) decides a tool is safe. That's a good default for an app where AgentOne can make changes. To skip the question for tools that only look things up, like `list_issues`, turn off their switches under **Tools**. See [Tool Approvals](/docs/extensions/managing#tool-approvals).
 
 </Step>
 <Step>

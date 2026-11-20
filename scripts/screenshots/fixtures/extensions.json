@@ -1,0 +1,173 @@
+[
+  {
+    "id": "linear",
+    "name": "Linear",
+    "tagline": "Manage issues, projects and team workflows in Linear",
+    "author": {
+      "name": "Linear (Linear Orbit, Inc.)",
+      "url": "https://linear.app/"
+    },
+    "categories": ["productivity"],
+    "tools": [
+      "list_comments",
+      "create_comment",
+      "list_cycles",
+      "get_document",
+      "list_documents",
+      "get_issue",
+      "list_issues",
+      "create_issue",
+      "update_issue",
+      "list_issue_statuses",
+      "get_issue_status",
+      "list_my_issues",
+      "list_issue_labels",
+      "list_projects",
+      "get_project",
+      "create_project",
+      "update_project",
+      "list_teams",
+      "get_team",
+      "list_users",
+      "get_user",
+      "search_documentation"
+    ],
+    "install": {
+      "url": "https://mcp.linear.app/mcp",
+      "auth": "required"
+    },
+    "registryName": "app.linear/linear",
+    "iconUrl": "https://linear.app/static/favicon.svg?v=2"
+  },
+  {
+    "id": "notion",
+    "name": "Notion",
+    "tagline": "Connect your Notion workspace to search, update, and power workflows across tools",
+    "author": {
+      "name": "Notion",
+      "url": "https://notion.com/"
+    },
+    "categories": ["productivity"],
+    "tools": [
+      "notion-search",
+      "notion-fetch",
+      "notion-create-pages",
+      "notion-update-page",
+      "notion-query-data-sources",
+      "notion-memory-search",
+      "notion-create-comment",
+      "notion-get-comments",
+      "notion-query-meeting-notes",
+      "notion-create-database",
+      "notion-update-data-source",
+      "notion-duplicate-page",
+      "notion-get-enabled-skills",
+      "notion-update-enabled-skills",
+      "notion-convert-page-to-skill",
+      "notion-upload-skill",
+      "notion-download-skill",
+      "notion-list-recent-pages",
+      "notion-list-favorite-pages",
+      "notion-list-shared-pages",
+      "notion-list-private-pages",
+      "notion-query-multiple-data-sources",
+      "notion-create-view",
+      "notion-update-view",
+      "notion-update-comment",
+      "notion-set-discussion-resolved",
+      "notion-set-comment-reaction",
+      "notion-delete-comment",
+      "notion-create-attachment",
+      "notion-download-attachment",
+      "notion-create-file-upload",
+      "notion-get-file-download-urls",
+      "notion-list-page-backlinks",
+      "notion-delete-pages",
+      "notion-restore-pages",
+      "notion-create-folder",
+      "notion-update-folder",
+      "notion-delete-databases",
+      "notion-move-pages",
+      "notion-connector-search",
+      "notion-complete-mcp-setup",
+      "notion-create-suggested-edit",
+      "notion-get-suggested-edit",
+      "notion-resolve-suggested-edit",
+      "notion-view-version",
+      "notion-calendar-list-calendars",
+      "notion-calendar-list-events",
+      "notion-calendar-list-coworkers-events",
+      "notion-calendar-list-calendar-resources",
+      "notion-calendar-list-contacts",
+      "notion-calendar-create-events",
+      "notion-calendar-update-events",
+      "notion-calendar-cancel-events",
+      "notion-search-agents",
+      "notion-spawn-session",
+      "notion-send-message-to-session",
+      "notion-query-sessions",
+      "notion-search-sessions",
+      "notion-get-session-status",
+      "notion-wait-session",
+      "notion-stop-session",
+      "notion-list-session-events",
+      "notion-read-session-event",
+      "notion-get-tool-access",
+      "notion-get-async-task",
+      "notion-get-users",
+      "notion-get-teams",
+      "notion-get-groups",
+      "notion-get-self"
+    ],
+    "install": {
+      "url": "https://mcp.notion.com/mcp",
+      "auth": "required"
+    },
+    "registryName": "com.notion/mcp",
+    "iconUrl": "https://www.notion.so/images/notion-logo-block-main.svg"
+  },
+  {
+    "id": "figma",
+    "name": "Figma",
+    "tagline": "Generate diagrams and better code from Figma context",
+    "author": {
+      "name": "Figma",
+      "url": "https://www.figma.com/"
+    },
+    "categories": ["creative"],
+    "tools": [
+      "generate_diagram",
+      "get_design_context",
+      "get_screenshot",
+      "get_metadata",
+      "create_design_system_rules",
+      "get_variable_defs",
+      "get_code_connect_map",
+      "get_figjam",
+      "whoami"
+    ],
+    "install": {
+      "url": "https://mcp.figma.com/mcp",
+      "auth": "required"
+    },
+    "registryName": "com.figma.mcp/mcp",
+    "iconUrl": "https://static.figma.com/app/icon/2/favicon.svg"
+  },
+  {
+    "id": "context7",
+    "name": "Context7",
+    "tagline": "Up-to-date docs for LLMs and AI code editors",
+    "author": {
+      "name": "Context7",
+      "url": "https://context7.com/"
+    },
+    "categories": ["developer-tools"],
+    "tools": ["resolve-library-id", "query-docs"],
+    "install": {
+      "url": "https://mcp.context7.com/mcp",
+      "auth": "required"
+    },
+    "registryName": "io.github.upstash/context7",
+    "iconUrl": "https://context7.com/context7-icon-green.png"
+  }
+]

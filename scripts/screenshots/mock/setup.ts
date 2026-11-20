@@ -29,9 +29,8 @@ function openDatabase(name: string) {
   if (!db) {
     db = sqlite3Promise.then((sqlite3) => {
       const instance = new sqlite3.oo1.DB(":memory:", "c");
-      const key = name.includes("mcp-registry") ? "registry" : "app";
-      for (const sql of migrations[key]) instance.exec(sql);
-      for (const sql of scene.sql?.[key] ?? []) instance.exec(sql);
+      for (const sql of migrations.app) instance.exec(sql);
+      for (const sql of scene.sql?.app ?? []) instance.exec(sql);
       return instance;
     });
     databases.set(name, db);
@@ -143,7 +142,7 @@ mockIPC(
       case "plugin:path|join":
         return (args.paths as string[]).join("/");
       case "plugin:app|version":
-        return scene.version ?? "1.2.2";
+        return scene.version ?? "1.3.0";
       case "plugin:app|name":
         return "AgentOne";
       case "plugin:app|tauri_version":
@@ -168,13 +167,53 @@ mockIPC(
           }
         );
       case "mcp_check_oauth_support":
-        return false;
+        return (scene.mcpOAuth ?? []).includes(args.serverUrl);
+      case "mcp_get_token":
+        if ((scene.mcpTokens ?? []).includes(args.serverId))
+          return "demo-token";
+        throw new Error("No credentials found");
+      case "plugin:shell|spawn": {
+        // Answers `command -v <program>` checks. Anything else never exits.
+        const script = [args.program, ...(args.args ?? [])].join(" ");
+        const checked = script.match(/command -v (\S+)|where (\S+)/);
+        if (checked) {
+          const found = (
+            scene.commands ?? ["npx", "bunx", "uvx", "docker"]
+          ).includes(checked[1] ?? checked[2]);
+          setTimeout(
+            () =>
+              args.onEvent?.onmessage?.({
+                event: "Terminated",
+                payload: { code: found ? 0 : 1, signal: null },
+              }),
+            20,
+          );
+        }
+        return 4242;
+      }
       default:
         return scene.ipc?.[cmd] ?? null;
     }
   },
   { shouldMockEvents: true },
 );
+
+// Newer versions of the HTTP plugin send the request body as the payload and the
+// request details in an IPC header, which mockIPC drops. Fold both into one payload.
+const internals = (window as any).__TAURI_INTERNALS__;
+const mockedInvoke = internals.invoke;
+internals.invoke = (cmd: string, args: any, options?: any) => {
+  const config = options?.headers?.["client-config"];
+  if (cmd !== "plugin:http|fetch" || !config)
+    return mockedInvoke(cmd, args, options);
+  const body = args instanceof Uint8Array ? Array.from(args) : null;
+  return mockedInvoke(cmd, {
+    clientConfig: {
+      ...JSON.parse(decodeURIComponent(config)),
+      data: body?.length ? body : null,
+    },
+  });
+};
 
 // path.sep() and path.delimiter() read these synchronously.
 (window as any).__TAURI_INTERNALS__.plugins = {

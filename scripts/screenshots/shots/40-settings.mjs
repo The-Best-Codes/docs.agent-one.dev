@@ -23,6 +23,28 @@ const profile = settings({
   ],
 });
 
+// An account that hasn't set up encrypted sync yet. The recovery key is a made-up example.
+const SYNC = "https://www.agent-one.dev/api/sync";
+const encryptedSync = {
+  http: {
+    [`${SYNC}/vault`]: { body: { vault: null } },
+    [`${SYNC}/encrypted`]: {
+      body: { vaultId: "vault-demo", items: [], rev: 0, hasMore: false },
+    },
+  },
+  ipc: {
+    encrypted_sync_create_vault: {
+      vaultId: "vault-demo",
+      wrappedKeys: [],
+      recoveryKey: "7K2M-QX9D-4HTV-B6WN-R3FJ-8YPC-L5GA-2ZES",
+    },
+  },
+};
+const openEncryptedSync = async (page) => {
+  await page.locator("#setting-sync-api-keys").getByRole("switch").click();
+  await page.waitForTimeout(1200);
+};
+
 /** Hides everything on the page except `el` and its ancestors, so a card sits on a blank page. */
 const showOnly = (el) => {
   for (
@@ -207,6 +229,43 @@ export default [
     },
   }),
   section("settings/account", "section-account-card-0", { height: 1200 }),
+  dialogShot({
+    id: "account/enable-sync",
+    route: "/settings",
+    scene: scene({ localStorage: { "agent-one-sync-enabled": false } }),
+    prepare: async (page) => {
+      await page
+        .locator("#setting-synchronize-my-settings")
+        .getByRole("switch")
+        .click();
+      await page.waitForTimeout(700);
+    },
+  }),
+  dialogShot({
+    id: "account/encrypted-sync-passphrase",
+    route: "/settings",
+    scene: scene(encryptedSync),
+    prepare: openEncryptedSync,
+  }),
+  dialogShot({
+    id: "account/encrypted-sync-recovery-key",
+    route: "/settings",
+    scene: scene(encryptedSync),
+    prepare: async (page) => {
+      await openEncryptedSync(page);
+      const dialog = page.getByRole("dialog");
+      await dialog
+        .getByLabel("Passphrase", { exact: true })
+        .fill("correct horse battery staple");
+      await dialog
+        .getByLabel("Confirm passphrase")
+        .fill("correct horse battery staple");
+      await dialog
+        .getByRole("button", { name: "Turn on encrypted sync" })
+        .click();
+      await page.waitForTimeout(900);
+    },
+  }),
   section("settings/profile", "section-account-card-1", { height: 2100 }),
   section("settings/appearance", "section-appearance-card-0"),
   section("settings/background", "section-appearance-card-1", {

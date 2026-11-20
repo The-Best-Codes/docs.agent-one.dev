@@ -1,4 +1,4 @@
-import type { MockResponse, Scene } from "./scene";
+import type { MockMcpServer, MockResponse, Scene } from "./scene";
 
 interface PendingRequest {
   method: string;
@@ -49,6 +49,9 @@ async function resolve(scene: Scene, request: PendingRequest) {
     };
   }
 
+  const mcp = scene.mcp?.[request.url];
+  if (mcp) return resolveMcp(scene, request, mcp);
+
   const mock = findMock(scene, request.method, request.url);
   if (mock?.stream) {
     return {
@@ -87,6 +90,55 @@ async function resolve(scene: Scene, request: PendingRequest) {
     headers: {},
     bytes: new TextEncoder().encode("offline (docs harness)"),
   };
+}
+
+/** Answers the JSON-RPC calls AgentOne makes to load an online extension's tools. */
+function resolveMcp(
+  scene: Scene,
+  request: PendingRequest,
+  server: MockMcpServer,
+) {
+  const json = (status: number, body?: unknown) => ({
+    status,
+    headers: { "content-type": "application/json" },
+    bytes: new TextEncoder().encode(body ? JSON.stringify(body) : ""),
+  });
+  const authorized = request.headers.some(
+    ([name]) => name.toLowerCase() === "authorization",
+  );
+  if (server.requiresSignIn && !authorized) return json(401);
+  if (request.method !== "POST" || !request.data) return json(200);
+
+  const message = JSON.parse(
+    new TextDecoder().decode(new Uint8Array(request.data)),
+  );
+  if (message.id === undefined) return json(202);
+  const reply = (result: unknown) =>
+    json(200, { jsonrpc: "2.0", id: message.id, result });
+  switch (message.method) {
+    case "initialize":
+      return reply({
+        protocolVersion: message.params?.protocolVersion ?? "2025-06-18",
+        capabilities: { tools: {} },
+        serverInfo: { name: "docs-harness", version: "1.0.0" },
+      });
+    case "tools/list":
+      return reply({
+        tools: server.tools.map((tool) => ({
+          description: tool.name,
+          inputSchema: { type: "object", properties: {} },
+          ...tool,
+        })),
+      });
+    case "ping":
+      return reply({});
+    default:
+      return json(200, {
+        jsonrpc: "2.0",
+        id: message.id,
+        error: { code: -32601, message: "Method not found" },
+      });
+  }
 }
 
 export async function handleHttp(

@@ -5,33 +5,44 @@ description: Connect AgentOne to more apps and services with Model Context Proto
 
 **Extensions** give AgentOne new tools, like reading your Notion pages, managing Linear issues, or searching GitHub. They're built on the [Model Context Protocol](https://modelcontextprotocol.io) (MCP), an open standard for connecting AI agents to apps and data.
 
-AgentOne's extension list comes from the [official MCP Registry](https://registry.modelcontextprotocol.io), with more than 50,000 entries. You can also add any MCP server yourself.
+You browse extensions on the AgentOne website and install them in the app. There are more than 69,000 to choose from, and you can also add any MCP server yourself.
 
-## Open Extensions
+## Find Extensions on the Website
 
-Open the account menu at the bottom of the sidebar and click **Extensions**.
+Go to [agent-one.dev/extensions](https://www.agent-one.dev/extensions).
 
-![The Extensions page with a search box, a filter button, an Add Custom button, and a list of extensions with Install buttons.](/images/docs/extensions/browse.png)
+![The Extensions page on agent-one.dev with a search box, category buttons, and a Featured list.](/images/docs/extensions/browse.png)
 
-1. **Search extensions...** searches by name, description, and keywords.
-2. **Filter** shows only installed extensions, or only extensions of one type.
-3. **Add Custom** adds an MCP server that isn't in the registry. See [Custom Extensions](/docs/extensions/custom-extensions).
-4. **Install** adds an extension. See [Installing Extensions](/docs/extensions/installing).
+1. **Search extensions** finds an extension by name or by what it does.
+2. The category buttons show one kind of extension, like **Productivity** or **Developer tools**.
+3. Click an extension to open its page, where you can read what it does and install it. See [Installing Extensions](/docs/extensions/installing).
 
-The page shows the first 100 results. Search to find the one you want.
+## Your Extensions in the App
+
+Open the account menu at the bottom of the sidebar and click **Extensions**. This page shows the extensions you've installed.
+
+![The Extensions page in AgentOne with a search box, an Add Custom button, an Add extension card, and five installed extensions.](/images/docs/extensions/installed.png)
+
+1. **Search installed extensions** filters the list. If nothing matches, **Search for new extensions** looks for it on the website.
+2. **Add Custom** adds an MCP server yourself. See [Custom Extensions](/docs/extensions/custom-extensions).
+3. **Add extension** opens the extensions page on the website.
+4. **Details** opens the extension's page, where you sign in, set approvals, and uninstall. See [Managing Extensions](/docs/extensions/managing).
+5. The extension's status, like **Connected** or **Sign-in needed**. Hover it for more detail.
+6. The switch turns the extension on or off without uninstalling it.
+
+Some extensions have a label next to their name:
+
+- **Community** means the extension comes from the [official MCP Registry](https://registry.modelcontextprotocol.io) and hasn't been reviewed by AgentOne.
+- **Custom** means you added it yourself with **Add Custom**.
 
 ## Two Kinds of Extensions
 
-| Type              | Filter name             | How it works                                                                                                                                      |
-| ----------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Local (STDIO)** | **Runs on this device** | AgentOne starts a program on your computer, often with `npx`, `uvx`, or `docker`. These can access your computer, so only install ones you trust. |
-| **Remote (HTTP)** | **Connects online**     | AgentOne connects to a server on the internet. Many ask you to sign in to the service.                                                            |
+| Type       | How it works                                                                                                                                      |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Online** | AgentOne connects to a server on the internet. Many ask you to sign in to the service.                                                            |
+| **Local**  | AgentOne starts a program on your computer, often with `npx`, `uvx`, or `docker`. These can access your computer, so only install ones you trust. |
 
-![The extension filter menu with Only show installed, Runs on this device, Connects online, and Find dangling extensions.](/images/docs/extensions/filters.png)
-
-## Keeping the List Up to Date
-
-AgentOne downloads the extension list separately from the app, and refreshes it automatically every 24 hours, even while AgentOne stays open. The list is saved on your computer, so you can browse it offline. To refresh it now, go to `Settings` -> `Help & Updates` -> **Extension List** and click **Update now**.
+The install window tells you which kind you're installing: **This extension connects online** or **This extension runs on your device**.
 
 ## Extensions Stay on Each Device
 
@@ -39,7 +50,7 @@ Installed extensions and their settings stay on the computer you installed them 
 
 <Cards>
   <Card href="/docs/extensions/installing" title="Installing Extensions">
-    Install an extension from the registry.
+    Find an extension on the website and install it.
   </Card>
   <Card href="/docs/extensions/custom-extensions" title="Custom Extensions">
     Add your own local or remote MCP server.

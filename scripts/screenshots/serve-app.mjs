@@ -24,27 +24,24 @@ const modelDirectoryFile = path.resolve(
   "data/all.min.json",
 );
 
-// Mirrors the migration lists registered in src-tauri/src/lib.rs, in order.
+// Mirrors the migrations registered in src-tauri/src/lib.rs, in order.
 function readMigrations() {
   const libRs = fs.readFileSync(
     path.join(appDir, "src-tauri/src/lib.rs"),
     "utf8",
   );
-  const result = { app: [], registry: [] };
-  for (const block of libRs.split(".add_migrations(").slice(1)) {
-    const key = block.includes('"sqlite:mcp-registry.db"') ? "registry" : "app";
-    for (const match of block.matchAll(
-      /include_str!\(\s*"\.\.\/migrations\/([^"]+)"\s*\)/g,
-    )) {
-      result[key].push(
-        fs.readFileSync(
-          path.join(appDir, "src-tauri/migrations", match[1]),
-          "utf8",
-        ),
-      );
-    }
+  const app = [];
+  for (const match of libRs.matchAll(
+    /include_str!\(\s*"\.\.\/migrations\/([^"]+)"\s*\)/g,
+  )) {
+    app.push(
+      fs.readFileSync(
+        path.join(appDir, "src-tauri/migrations", match[1]),
+        "utf8",
+      ),
+    );
   }
-  return result;
+  return { app };
 }
 
 const mockDir = path.join(here, "mock");

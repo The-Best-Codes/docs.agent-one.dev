@@ -5,7 +5,18 @@ import {
   historyChat,
   subagentChat,
 } from "../lib/fixtures.mjs";
-import { base, chatSql, merge, signedIn } from "../lib/scene.mjs";
+import {
+  base,
+  catalogServer,
+  catalogTools,
+  chatSql,
+  customServer,
+  extensionManifest,
+  extensions,
+  manifests,
+  merge,
+  signedIn,
+} from "../lib/scene.mjs";
 
 const chats = [subagentChat, historyChat, computerUseChat, ...allChats];
 const scene = (...extra) =>
@@ -60,23 +71,81 @@ const dialogShot = (shot) => ({
   ...shot,
 });
 
-const openInstall = (query) => async (page) => {
-  await page.getByPlaceholder("Search extensions...").fill(query);
-  await page.waitForTimeout(1200);
-  await page.getByRole("button", { name: "Install" }).first().click();
-  await page.waitForTimeout(1200);
-};
-
 const openCustom = async (page) => {
   await page.getByRole("button", { name: /Add Custom/ }).click();
   await page.waitForTimeout(900);
 };
 
-const filterButton = (page) =>
-  page
-    .getByRole("button", { name: /Filter/ })
-    .or(page.locator("button:has(svg.tabler-icon-filter)"))
-    .first();
+// Linear and Notion are signed in, Figma is waiting for sign-in, Team Wiki is a custom
+// extension, and Filesystem is a community extension that's turned off.
+const installed = extensions([
+  {
+    server: catalogServer("linear"),
+    tools: catalogTools("linear"),
+    signedIn: true,
+  },
+  {
+    server: catalogServer("notion"),
+    tools: catalogTools("notion"),
+    signedIn: true,
+  },
+  { server: catalogServer("figma"), needsSignIn: true },
+  {
+    server: customServer({
+      id: "3f0c7a52-6f0e-4a55-9d0a-1c2f6f1d7b10",
+      name: "Team Wiki",
+      type: "http",
+      url: "https://wiki.example.com/mcp",
+      headers: {},
+    }),
+    tools: ["search_pages", "read_page", "create_page", "list_recent_changes"],
+  },
+  {
+    server: customServer({
+      id: "io.github.modelcontextprotocol/server-filesystem",
+      name: "Filesystem",
+      type: "stdio",
+      command: "npx -y @modelcontextprotocol/server-filesystem ~/Documents",
+      env: {},
+      enabled: false,
+      registryMetadata: {
+        displayName: "Filesystem",
+        description: "Read and write files in the folders you choose",
+        version: "2026.1.14",
+        badges: [],
+        searchText: "filesystem",
+        transportTypes: ["stdio"],
+        author: "modelcontextprotocol",
+        reviewed: false,
+      },
+    }),
+  },
+]);
+// Sign-in reminders are toasts; they'd sit on top of the page being documented.
+const hideToasts = "[data-sonner-toaster]{display:none !important}";
+
+// The "runs on your device" install method Context7 has in the MCP Registry.
+const context7Local = {
+  id: "stdio:npm:@upstash/context7-mcp",
+  type: "stdio",
+  label: "npm (npx)",
+  runtimeHint: "npx",
+  commandTemplate: "npx -y @upstash/context7-mcp",
+  envDefaults: { CONTEXT7_API_KEY: "" },
+  headerDefaults: {},
+  fields: [
+    {
+      id: "env:CONTEXT7_API_KEY",
+      kind: "env",
+      key: "CONTEXT7_API_KEY",
+      label: "CONTEXT7_API_KEY",
+      description: "API key for authentication",
+      required: false,
+      secret: true,
+      defaultValue: "",
+    },
+  ],
+};
 
 const scheduledList = (annotate) => ({
   route: "/scheduled-agents",
@@ -104,93 +173,138 @@ const scheduledList = (annotate) => ({
 export default [
   // Extensions
   {
-    id: "extensions/browse",
+    id: "extensions/installed",
     route: "/extensions",
-    viewport: { width: 1000, height: 760 },
-    scene: scene(),
-    settle: 3500,
-    crop: async (page) => {
-      const bottom = await page
-        .getByRole("button", { name: "Install" })
-        .nth(1)
-        .evaluate((button) => {
-          let card = button.parentElement;
-          while (
-            (card && !/\brounded/.test(card.className)) ||
-            (card && card.getBoundingClientRect().height < 80)
-          )
-            card = card.parentElement;
-          return card.getBoundingClientRect().bottom;
-        });
-      return { x: 0, y: 0, width: 1000, height: bottom + 6 };
-    },
-    annotate: async (page, h) => [
-      await h.pin(page.getByPlaceholder("Search extensions..."), "1", {
-        anchor: "t",
-        leader: 40,
-      }),
-      await h.pin(
-        page
-          .getByRole("button", { name: /Filter/ })
-          .or(page.locator("button:has(svg.tabler-icon-filter)"))
-          .first(),
-        "2",
-        { anchor: "t", leader: 40 },
-      ),
-      await h.pin(page.getByRole("button", { name: /Add Custom/ }), "3", {
-        anchor: "t",
-        leader: 22,
-      }),
-      await h.pin(page.getByRole("button", { name: "Install" }).first(), "4", {
-        anchor: "l",
-        leader: 30,
-      }),
-    ],
+    viewport: { width: 1000, height: 900 },
+    scene: scene(installed),
+    settle: 4000,
+    css: hideToasts,
     prepare: async (page) => {
-      // Give the toolbar room above it for markers, without changing anything inside it.
-      // The margin goes on the whole toolbar (search, filter, and Add Custom), so the
-      // search group and the button stay aligned.
-      await page.getByPlaceholder("Search extensions...").evaluate((input) => {
-        let row = input;
-        while (
-          row.parentElement &&
-          ![...row.querySelectorAll("button")].some((button) =>
-            /Add Custom/.test(button.textContent ?? ""),
+      // Room above the toolbar for markers.
+      await page
+        .getByPlaceholder("Search installed extensions")
+        .evaluate((input) => {
+          let row = input;
+          while (
+            row.parentElement &&
+            ![...row.querySelectorAll("button")].some((button) =>
+              /Add Custom/.test(button.textContent ?? ""),
+            )
           )
-        )
-          row = row.parentElement;
-        row.style.marginTop = "40px";
-      });
+            row = row.parentElement;
+          row.style.marginTop = "40px";
+        });
       await page.waitForTimeout(400);
+    },
+    crop: async (page, h) => {
+      const list = await h.rect(page.getByRole("list").last(), 0);
+      return { x: 0, y: 0, width: 1000, height: list.y + list.height + 64 };
+    },
+    annotate: async (page, h) => {
+      // The bottom row, so the markers under it sit on blank space.
+      const card = page.getByRole("listitem").filter({ hasText: "Team Wiki" });
+      return [
+        await h.pin(page.getByPlaceholder("Search installed extensions"), "1", {
+          anchor: "t",
+          leader: 22,
+        }),
+        await h.pin(page.getByRole("button", { name: /Add Custom/ }), "2", {
+          anchor: "t",
+          leader: 22,
+        }),
+        await h.pin(
+          await h.text(page.getByText("Add extension", { exact: true })),
+          "3",
+          { anchor: "l", leader: 30 },
+        ),
+        await h.pin(card.getByRole("link", { name: /Details/ }), "4", {
+          anchor: "b",
+          leader: 14,
+        }),
+        await h.pin(await h.text(card.getByText("Connected")), "5", {
+          anchor: "b",
+          leader: 14,
+        }),
+        await h.pin(card.getByRole("switch"), "6", {
+          anchor: "b",
+          leader: 14,
+        }),
+      ];
     },
   },
   {
-    id: "extensions/filters",
-    route: "/extensions",
-    viewport: { width: 1000, height: 760 },
-    scene: scene(),
-    settle: 3500,
-    isolate: true,
-    prepare: async (page) => {
-      await filterButton(page).click();
-      await page.waitForTimeout(600);
+    id: "extensions/detail",
+    route: "/extensions/view/app.linear/linear",
+    viewport: { width: 1000, height: 1500 },
+    scene: scene(installed),
+    settle: 4000,
+    css: hideToasts,
+    trimScrollers: true,
+    crop: async (page, h) => {
+      const r = await h.rect(
+        [
+          page.getByRole("link", { name: "All extensions" }),
+          page.getByRole("button", { name: /Advanced/ }),
+        ],
+        0,
+      );
+      return { x: 0, y: r.y - 24, width: 1000, height: r.height + 24 + 44 };
     },
-    crop: async (page, h) =>
-      h.rect(page.locator("[data-radix-popper-content-wrapper]").first(), 24),
+    annotate: async (page, h) => [
+      await h.pin(
+        page.getByRole("button", { name: "Restart extension" }),
+        "1",
+        {
+          anchor: "t",
+          leader: 14,
+        },
+      ),
+      await h.pin(page.getByRole("button", { name: "Uninstall" }), "2", {
+        anchor: "t",
+        leader: 14,
+      }),
+      await h.pin(page.locator("[id^=enabled-]"), "3", {
+        anchor: "r",
+        leader: 22,
+      }),
+      await h.pin(page.getByRole("button", { name: "Disconnect" }), "4", {
+        anchor: "r",
+        leader: 22,
+      }),
+      await h.pin(page.locator("[id^=approval-]"), "5", {
+        anchor: "r",
+        leader: 22,
+      }),
+      await h.pin(page.locator("[id^=tool-approval-]").first(), "6", {
+        anchor: "r",
+        leader: 22,
+      }),
+      await h.pin(
+        await h.text(page.getByText("Advanced", { exact: true })),
+        "7",
+        { anchor: "r", leader: 22 },
+      ),
+    ],
   },
   dialogShot({
-    id: "extensions/install-dialog",
-    route: "/extensions",
-    viewport: { width: 1200, height: 1100 },
-    scene: scene(),
-    prepare: openInstall("context7"),
+    id: "extensions/install-remote",
+    route: "/extensions?install=linear",
+    viewport: { width: 1200, height: 1000 },
+    scene: scene(manifests(extensionManifest("linear"))),
   }),
   dialogShot({
-    id: "extensions/install-remote",
-    route: "/extensions",
-    viewport: { width: 1200, height: 1000 },
-    scene: scene(),
-    prepare: openInstall("linear"),
+    id: "extensions/install-dialog",
+    route: "/extensions?install=context7",
+    viewport: { width: 1200, height: 1100 },
+    scene: scene(
+      manifests(extensionManifest("context7", { local: context7Local })),
+    ),
+    prepare: async (page) => {
+      await page.getByRole("dialog").getByRole("combobox").first().click();
+      await page.waitForTimeout(300);
+      await page.getByRole("option", { name: "npm (npx)" }).click();
+      await page.waitForTimeout(900);
+    },
   }),
   dialogShot({
     id: "extensions/add-custom",
@@ -212,7 +326,7 @@ export default [
   dialogShot({
     id: "extensions/add-custom-http",
     route: "/extensions",
-    viewport: { width: 1200, height: 1200 },
+    viewport: { width: 1200, height: 1500 },
     scene: scene(),
     prepare: async (page) => {
       await openCustom(page);
@@ -417,20 +531,24 @@ export default [
     scene: scene({
       update: {
         rid: 1,
-        currentVersion: "1.2.1",
-        version: "1.2.2",
-        date: "2026-11-10",
+        currentVersion: "1.2.2",
+        version: "1.3.0",
+        date: "2026-11-17",
         body: "Bug fixes and improvements.",
         rawJson: {},
       },
     }),
   }),
-  dialogShot({
-    id: "installation/release-notes",
+  {
+    id: "installation/updated",
     route: "/chat",
-    viewport: { width: 1200, height: 1000 },
+    viewport: { width: 1200, height: 760 },
     scene: scene({
-      localStorage: { "agent-one-release-notes-last-seen-version": "1.2.1" },
+      localStorage: { "agent-one-release-notes-last-seen-version": "1.2.2" },
     }),
-  }),
+    settle: 3500,
+    css: "#root{visibility:hidden !important} [data-sonner-toaster],[data-sonner-toaster] *{visibility:visible !important}",
+    crop: async (page, h) =>
+      h.rect(page.locator("[data-sonner-toast]").first(), 28),
+  },
 ];

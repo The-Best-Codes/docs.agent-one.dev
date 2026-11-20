@@ -3,28 +3,38 @@ title: Troubleshooting Extensions
 description: Fix extensions that won't install, start, sign in, or show tools.
 ---
 
-## The Extension List Is Empty or Won't Load
+## Install in AgentOne Doesn't Open the App
 
-If **Extensions** says **The extension list is not available yet**, AgentOne is still downloading it, or the download failed.
+The **Install in AgentOne** button on [agent-one.dev/extensions](https://www.agent-one.dev/extensions) opens the app with a link.
 
-1. Check your internet connection.
-2. Go to `Settings` -> `Help & Updates` -> **Extension List** and click **Update now**. You'll see the progress and any error.
-3. The first download can take a few minutes because the list is large. It resumes if it's interrupted.
+- Make sure AgentOne is installed, and that it's version 1.3 or newer. Older versions ignore the link. See [Updating AgentOne](/docs/installation/updating).
+- If your browser asks whether to open AgentOne, allow it.
+- If nothing happens, see [Links Don't Open AgentOne?](/docs/reference/deep-links#links-dont-open-agentone).
+
+## The Install Window Doesn't Appear
+
+After you click **Install in AgentOne**, the app shows **Getting extension details...** while it loads the extension from the website.
+
+- **Couldn't load that extension** means AgentOne couldn't reach the website. Check your internet connection and click **Install in AgentOne** again.
+- **That extension couldn't be found** means it was removed from the website.
+- **Uses a connection type AgentOne doesn't support yet** means the extension can't be installed in AgentOne.
+- If AgentOne opens the extension's page instead, the extension is already installed.
 
 ## Missing Required Tool
 
-Local extensions need a program like `npx`, `uvx`, or `docker` to run. If AgentOne shows **Missing required tool**, install it (see [the table on Installing Extensions](/docs/extensions/installing#missing-required-tool)), then click **Restart** on the extension.
+Local extensions need a program like `npx`, `uvx`, or `docker` to run. If the install window says the tool isn't installed, install it (see [the table on Installing Extensions](/docs/extensions/installing#missing-required-tool)), then click **Restart** on the extension's page.
 
 ## The Extension Shows an Error
 
-- Click **Restart** on the extension.
-- Open **Advanced** -> **Debug info** for details about the error.
-- Check that any API keys or settings you entered when installing are correct. To change them, uninstall the extension and install it again with the right values.
-- Increase the **Timeout (seconds)** for slow-starting servers, especially the first time a package is downloaded.
+Open the extension's page. The error appears under **This extension couldn't load**.
 
-## Authentication Required to Load Tools
+- Click **Restart**.
+- Open **Advanced** and check that the command or URL, and any API keys you entered, are correct. Fix them and click **Save**.
+- Increase the **Timeout (seconds)** under **Advanced** for slow-starting servers, especially the first time a package is downloaded.
 
-The extension needs you to sign in to the service. Open **Advanced**, click **Connect**, and finish signing in in your browser. See [Signing In to an Extension](/docs/extensions/managing#signing-in-to-an-extension).
+## Sign-in Needed
+
+The extension needs you to sign in to the service. Open the extension's page, click **Connect** next to **Account**, and finish signing in in your browser. See [Signing In to an Extension](/docs/extensions/managing#signing-in-to-an-extension).
 
 ## Connected, but No Tools Are Available
 
@@ -32,7 +42,7 @@ The server is running but didn't offer any tools. This usually means you need to
 
 ## AgentOne Doesn't Use the Extension
 
-- Make sure the extension's switch is on and its status says **Loaded successfully**.
+- Make sure the extension's switch is on and its status says **Connected**.
 - Make sure the chat's **Tool Behavior** isn't **No tools**.
 - Mention the app by name in your message, like "Using Linear, list my open issues."
 - Use a model that supports tools.

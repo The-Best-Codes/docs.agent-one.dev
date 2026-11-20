@@ -3,17 +3,27 @@ title: Sync & Privacy
 description: What AgentOne syncs between your devices, what stays on your computer, and where your data goes.
 ---
 
-AgentOne is private by default. Your chats, files, and API keys are stored on your computer, and messages only leave it to reach the model you choose (see [Where Your Messages Go](#where-your-messages-go)). If you sign in, AgentOne can sync your **settings** across devices.
+AgentOne is private by default. Your chats, files, and API keys are stored on your computer, and messages only leave it to reach the model you choose (see [Where Your Messages Go](#where-your-messages-go)). If you sign in, AgentOne can sync your **settings** across devices. On a paid plan, it can also sync your **API keys and providers**, encrypted with a passphrase only you know.
 
-## Turn Sync On or Off
+## Turn Settings Sync On or Off
 
 Settings sync is on by default when you're signed in. To change it, open `Settings` -> `Account` and use **Synchronize my settings**.
 
-Changes sync a couple of seconds after you make them, and AgentOne also does a full sync when you sign in and every hour. If you change the same setting on two devices, the most recent change wins.
+When you turn it back on, AgentOne explains what will happen:
+
+![The Turn on settings sync dialog, with a Make my other devices match this one checkbox and a Turn on sync button.](/images/docs/account/enable-sync.png)
+
+- If a setting is different on two devices, the most recent change is kept.
+- Other devices update when they open, then about once an hour.
+- Check **Make my other devices match this one** to copy all of this device's settings to your other devices, one time. Use it when one computer is set up the way you like and you want the others to follow. After that, sync works as usual.
+
+Click **Turn on sync** to finish.
+
+While sync is on, changes are sent a couple of seconds after you make them.
 
 ## What Syncs
 
-When sync is on, these sync between your devices:
+When settings sync is on, these sync between your devices:
 
 - Appearance, chat, performance, and keyboard shortcut settings
 - Your name, AI instructions, and [memories](/docs/chats/personalization)
@@ -22,26 +32,92 @@ When sync is on, these sync between your devices:
 - Chat background choices and effects (custom image files stay on each device)
 - Chat title settings
 
+## Sync Your API Keys and Providers
+
+**Encrypted sync** keeps your API keys and providers the same on all your devices, so you don't have to paste every key in again on a new computer. It requires a Pro plan or higher. See [Plans & Credits](/docs/account/plans-and-credits).
+
+Your data is encrypted on your device with a passphrase before anything is sent. AgentOne's servers only store the encrypted result, so AgentOne can't read your keys, and can't reset your passphrase for you.
+
+Here's what syncs:
+
+- API keys for [built-in providers](/docs/models/built-in-providers) and [text-to-speech](/docs/models/text-to-speech)
+- Each built-in provider's settings, like whether it's turned on and which models you added
+- [Custom providers](/docs/models/custom-providers) and their API keys
+
+### Turn It On
+
+{/* prettier-ignore */}
+<Steps>
+<Step>
+
+    #### Turn on the switch
+
+    Open `Settings` -> `Account` and turn on **Sync keys and providers**.
+
+</Step>
+<Step>
+
+    #### Create a passphrase
+
+    Enter a passphrase of at least 8 characters, enter it again, and click **Turn on encrypted sync**.
+
+    ![The Create a sync passphrase dialog with Passphrase and Confirm passphrase fields and a Turn on encrypted sync button.](/images/docs/account/encrypted-sync-passphrase.png)
+
+</Step>
+<Step>
+
+    #### Save your recovery key
+
+    AgentOne shows a recovery key. Copy it somewhere safe, like a password manager, check **I saved my recovery key**, and click **Done**.
+
+    ![The Save your recovery key dialog with a recovery key, a copy button, and an I saved my recovery key checkbox.](/images/docs/account/encrypted-sync-recovery-key.png)
+
+</Step>
+</Steps>
+
+<Callout type="warn">
+  If you forget your passphrase, the recovery key is the only other way to
+  unlock encrypted sync. AgentOne only shows it once.
+</Callout>
+
+### Add Another Device
+
+On your other device, sign in, open `Settings` -> `Account`, and turn on **Sync keys and providers**. AgentOne asks for your passphrase. Enter it and click **Unlock**. You can also click **Use recovery key instead**.
+
+You enter the passphrase once per device. After that, AgentOne keeps the key in your system's secure keychain, next to your API keys.
+
+If you sign out, encrypted sync locks on that device. After you sign back in, click **Unlock** next to **Sync keys and providers** and enter your passphrase again.
+
+### If You Forget Your Passphrase
+
+In the **Unlock encrypted sync** dialog, click **Use recovery key instead** and enter the recovery key you saved.
+
+If you lost both, click **Lost both?**, then **Delete and start over**. This deletes the encrypted data from your AgentOne account so you can create a new passphrase. Nothing on your devices is removed, but your other devices need the new passphrase to keep syncing.
+
+### Turn It Off
+
+Turn off **Sync keys and providers**. Your keys and providers stay on this device, and it stops sending and receiving changes.
+
 ## What Stays on Each Device
 
-These never leave your computer:
+These stay on your computer:
 
 | Data                                                                                                       | Where it's stored                             |
 | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
 | Chats and [projects](/docs/chats/projects)                                                                 | A local database on your computer             |
 | Dragged or pasted [attachments](/docs/chats#attach-files)                                                  | Your system's temporary folder                |
-| API keys and your sign-in token                                                                            | Your system's secure keychain                 |
-| Provider settings and custom providers                                                                     | Local app storage                             |
+| API keys, unless you turn on [encrypted sync](#sync-your-api-keys-and-providers)                           | Your system's secure keychain                 |
+| Your sign-in token                                                                                         | Your system's secure keychain                 |
+| Provider settings and custom providers, unless you turn on encrypted sync                                  | Local app storage                             |
 | [Extensions](/docs/extensions)                                                                             | Local app storage                             |
 | [Scheduled agents](/docs/agent/scheduled-agents)                                                           | Local app storage and your system's scheduler |
 | Custom fonts and custom background images                                                                  | Local app storage                             |
 | The default model for new chats                                                                            | Local app storage                             |
 | [Instruction files](/docs/chats/personalization#instruction-files) and [skill](/docs/agent/skills) folders | Local app storage                             |
 
-<Callout title="Coming to paid plans">
-  Chat sync and encrypted API key sync are planned for paid plans and are
-  rolling out in beta. Until they're available on your account, set up providers
-  and extensions on each device.
+<Callout title="Chat sync is in beta">
+  Chat sync is planned for paid plans and is rolling out in beta. Until it's
+  available on your account, your chats stay on the device you had them on.
 </Callout>
 
 See [Data Locations](/docs/reference/data-locations) for the exact folders on each operating system.

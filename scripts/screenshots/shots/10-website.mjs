@@ -110,6 +110,50 @@ export default [
         .then((r) => ({ ...r, height: r.height + 28 })),
   },
   {
+    id: "extensions/browse",
+    textured: true,
+    url: "https://www.agent-one.dev/extensions",
+    viewport: tallViewport,
+    settle: 3000,
+    prepare: dismissConsent,
+    annotate: async (page, h) => [
+      await h.pin(page.getByPlaceholder("Search extensions"), "1", {
+        anchor: "b",
+        leader: 22,
+      }),
+      await h.pin(
+        page
+          .getByLabel("Categories")
+          .getByText("Productivity", { exact: true }),
+        "2",
+        { anchor: "b", leader: 22 },
+      ),
+      await h.pin(
+        await h.text(page.getByRole("heading", { name: "Notion" }).first()),
+        "3",
+        { anchor: "t", leader: 14 },
+      ),
+    ],
+  },
+  {
+    id: "extensions/website-install",
+    textured: true,
+    url: "https://www.agent-one.dev/extensions/linear",
+    viewport,
+    settle: 3500,
+    prepare: dismissConsent,
+    annotate: async (page, h) => [
+      await h.pin(
+        page.getByRole("link", { name: "Install in AgentOne" }),
+        "1",
+        {
+          anchor: "l",
+          leader: 30,
+        },
+      ),
+    ],
+  },
+  {
     id: "models/model-directory-home",
     url: "https://www.modeldirectory.dev/",
     viewport,

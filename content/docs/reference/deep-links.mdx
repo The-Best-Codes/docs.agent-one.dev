@@ -24,6 +24,24 @@ agent-one://new-chat?v=1&message=Summarize%20today's%20top%20tech%20news
 ## Install an Extension
 
 ```text
+agent-one://extensions/install?v=1&id=<id>
+```
+
+Opens **Extensions** with an install window for an extension from [agent-one.dev/extensions](https://www.agent-one.dev/extensions). This is the link behind the **Install in AgentOne** button on the website. It needs AgentOne 1.3 or newer. See [Installing Extensions](/docs/extensions/installing).
+
+| Parameter | Required | Description                                                                                                                     |
+| --------- | -------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `id`      | Yes      | The extension's ID: the part of its page address after `/extensions/`, like `linear` or `community/io.github.upstash/context7`. |
+
+**Example:**
+
+```text
+agent-one://extensions/install?v=1&id=linear
+```
+
+## Add a Custom Extension
+
+```text
 agent-one://mcp/install?v=1&name=<name>&config=<json>
 ```
 

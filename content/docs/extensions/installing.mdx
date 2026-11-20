@@ -1,6 +1,6 @@
 ---
 title: Installing Extensions
-description: Find an extension in the registry, review its settings, and install it.
+description: Find an extension on the AgentOne website, review its settings, and install it in the app.
 ---
 
 {/* prettier-ignore */}
@@ -9,49 +9,59 @@ description: Find an extension in the registry, review its settings, and install
 
     ### Find the extension
 
-    Open the account menu, click **Extensions**, and search for the app or service you want, like `notion`, `linear`, or `github`. Official extensions are usually published under the company's own domain, like `com.notion/mcp`.
+    Go to [agent-one.dev/extensions](https://www.agent-one.dev/extensions) and search for the app or service you want, like `notion`, `linear`, or `github`. You can also get there from the app: open the account menu, click **Extensions**, then click **Add extension**.
+
+    Click an extension to open its page. The page lists the extension's tools, who made it, and whether you need to sign in.
 
 </Step>
 <Step>
 
-    ### Click Install
+    ### Click Install in AgentOne
 
-    Click **Install** next to the extension. AgentOne reads the extension's details and fills in as much of the setup as it can.
+    ![Linear's page on agent-one.dev, with an Install in AgentOne button and a Get the app button.](/images/docs/extensions/website-install.png)
 
-    For a **remote** extension, there's usually nothing to fill in:
+    1. **Install in AgentOne** opens the AgentOne app with an install window for the extension. Your browser may ask for permission to open AgentOne first.
 
-    ![Installing Linear: Install method HTTP, with the name and URL filled in.](/images/docs/extensions/install-remote.png)
-
-    For a **local** extension, AgentOne shows the command it will run and any keys or settings the extension needs:
-
-    ![Installing Context7: Install method npm (npx), a warning that the extension runs code on your device, the command, and a CONTEXT7_API_KEY field.](/images/docs/extensions/install-dialog.png)
+    If you don't have AgentOne yet, click **Get the app**. Installing from the website needs AgentOne 1.3 or newer.
 
 </Step>
 <Step>
 
     ### Review the settings
 
-    - **Install method**: some extensions can be installed more than one way, like **npm (npx)**, **PyPI (uvx)**, **Docker (docker)**, or **HTTP**. Pick the one that works on your computer.
-    - **Detected configuration**: any API keys, headers, or other values the extension needs. Fields for secrets have a show/hide button.
-    - **Timeout (seconds)**: how long AgentOne waits for the extension to start.
+    For an **online** extension, there's usually nothing to fill in:
 
-    Local extensions show a warning: **This extension runs code on your device**. Only install extensions from developers you trust.
+    ![The Install Linear window. It says the extension connects online and that you'll be asked to sign in after it's installed.](/images/docs/extensions/install-remote.png)
+
+    For a **local** extension, AgentOne warns you that it runs code on your device and shows any keys or settings the extension needs:
+
+    ![The Install Context7 window with Install method set to npm (npx), a warning that the extension runs code on your device, and a CONTEXT7_API_KEY field.](/images/docs/extensions/install-dialog.png)
+
+    Depending on the extension, you may see:
+
+    - **Install method**: some extensions can be installed more than one way, like **Online**, **npm (npx)**, **PyPI (uvx)**, or **Docker (docker)**. Pick the one that works on your computer.
+    - Fields for any API keys or other values the extension needs. Fields marked **(required)** must be filled in. Secret fields have a show/hide button.
+    - **Client ID** and **Client secret**: a few services ask you to create your own OAuth app before you can sign in. Create one in your account with that service, use `http://127.0.0.1/callback` as the redirect address, and paste its client ID here.
+    - A note that the extension **comes from the community and hasn't been reviewed by AgentOne**. Only install community extensions from developers you trust.
+    - **Advanced settings**: the extension's name, its command or URL, **Timeout (seconds)**, and **Require Approval By Default**.
 
 </Step>
 <Step>
 
     ### Install
 
-    Click **Install**. AgentOne starts the extension and shows its status in the list, like **Loaded successfully with 12 tools**.
+    Click **Install**. AgentOne adds the extension and opens its page, where you can see its status and tools.
 
-    If the extension needs you to sign in, you'll see **Connect your account for full access**. See [Signing In to an Extension](/docs/extensions/managing#signing-in-to-an-extension).
+    If the extension needs you to sign in, its status says **Sign-in needed**. See [Signing In to an Extension](/docs/extensions/managing#signing-in-to-an-extension).
 
 </Step>
 </Steps>
 
+If you click **Install in AgentOne** for an extension you already have, AgentOne opens that extension's page instead.
+
 ## Missing Required Tool
 
-Local extensions need a runtime on your computer, like Node.js for `npx`, `uv` for `uvx`, or Docker. If it's not installed, AgentOne warns you with **Missing required tool** and turns the **Install** button red.
+Local extensions need a runtime on your computer, like Node.js for `npx`, `uv` for `uvx`, or Docker. If it's not installed, the install window warns you, for example **"npx" isn't installed**.
 
 You can still install the extension, but it won't work until the tool is available. Install it first:
 
@@ -69,7 +79,7 @@ Then restart the extension, or AgentOne. AgentOne finds programs installed by to
 
 Once an extension is installed and turned on, its tools are available in every chat. Just ask, for example "What Linear issues are assigned to me?" AgentOne picks the right tool on its own.
 
-Extension tools don't ask for approval by default. To change that, see [Tool Approvals](/docs/extensions/managing#tool-approvals).
+Extension tools ask for approval by default, unless [Auto mode](/docs/agent/auto-mode) decides a tool is safe to run. To change that, see [Tool Approvals](/docs/extensions/managing#tool-approvals).
 
 <Callout>
   If you have a lot of extensions installed, AgentOne loads a few at a time

@@ -1,6 +1,6 @@
 // First run, the app layout, and the account menu.
 import { allChats } from "../lib/fixtures.mjs";
-import { base, chatSql, merge, signedIn } from "../lib/scene.mjs";
+import { APP_VERSION, base, chatSql, merge, signedIn } from "../lib/scene.mjs";
 
 const AUTH = "https://www.agent-one.dev/api/auth";
 const wide = { width: 1360, height: 980 };
@@ -11,7 +11,7 @@ const onboarding = (extra = {}) =>
   merge(
     {
       localStorage: {
-        "agent-one-release-notes-last-seen-version": "1.2.2",
+        "agent-one-release-notes-last-seen-version": APP_VERSION,
         "agent-one-last-model-directory-sync-timestamp": Date.now(),
         "agent-one-last-extension-list-sync-timestamp": Date.now(),
       },

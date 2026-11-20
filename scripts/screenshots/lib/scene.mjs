@@ -1,15 +1,17 @@
 // Helpers for building harness scenes: a signed-in demo account, seeded chats, and settings.
 import fs from "node:fs";
 
-const registry = JSON.parse(
+const catalog = JSON.parse(
   fs.readFileSync(
-    new URL("../fixtures/registry.sql.json", import.meta.url),
+    new URL("../fixtures/extensions.json", import.meta.url),
     "utf8",
   ),
 );
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
 export const NOW = Date.now();
+/** The app version the screenshots show. Keep in step with the agent-one checkout. */
+export const APP_VERSION = "1.3.0";
 
 const PRO_PRODUCT = "30fdb516-8321-40db-b7f3-383ff25fca96";
 const FREE_PRODUCT = "5c5c6d84-43dc-4a87-9a0f-23ee080af1b7";
@@ -149,13 +151,11 @@ export const base = (overrides = {}) =>
         "agent-one-onboarding-completed": true,
         "agent-one-onboarding-reminder-dismissed": true,
         "agent-one-star-reminder-dismissed": true,
-        "agent-one-release-notes-last-seen-version": "1.2.2",
+        "agent-one-release-notes-last-seen-version": APP_VERSION,
         "agent-one-last-model-directory-sync-timestamp": NOW,
-        "agent-one-last-extension-list-sync-timestamp": NOW,
       },
     },
     settings({ THEME: "light", USER_NAME: "Alex" }),
-    { sql: { registry: registry.sql } },
     overrides,
   );
 
@@ -206,3 +206,122 @@ export const ollama = (models = ["gemma4:e4b", "qwen3:8b", "llama3.2:3b"]) => ({
     },
   },
 });
+
+const SITE = "https://www.agent-one.dev";
+const CATEGORY_LABELS = {
+  productivity: "Productivity",
+  "developer-tools": "Developer tools",
+  creative: "Design & creative",
+};
+const catalogEntry = (id) => catalog.find((entry) => entry.id === id);
+
+/**
+ * What www.agent-one.dev/api/extensions/manifest returns for a catalog extension
+ * (see lib/extensions/manifest.ts in the website repo). `local` adds a
+ * "runs on your device" install method, like the ones linked from the MCP Registry.
+ */
+export function extensionManifest(id, { local } = {}) {
+  const entry = catalogEntry(id);
+  return {
+    version: 1,
+    id,
+    serverId: entry.registryName ?? `agentone.catalog/${id}`,
+    name: entry.name,
+    description: entry.tagline ?? "",
+    iconUrl: entry.iconUrl,
+    author: entry.author?.name,
+    websiteUrl: entry.author?.url,
+    pageUrl: `${SITE}/extensions/${id}`,
+    reviewed: true,
+    categories: (entry.categories ?? []).map((c) => CATEGORY_LABELS[c] ?? c),
+    signIn: entry.install.auth,
+    templates: [
+      {
+        id: `catalog:${id}`,
+        type: "http",
+        label: "Online",
+        urlTemplate: entry.install.url,
+        envDefaults: {},
+        headerDefaults: {},
+        fields: [],
+      },
+      ...(local ? [local] : []),
+    ],
+  };
+}
+
+/** Lets the app fetch install details for these extensions, as an Install link would. */
+export const manifests = (...list) => ({
+  http: Object.fromEntries(
+    list.map((manifest) => [
+      `${SITE}/api/extensions/manifest?id=${encodeURIComponent(manifest.id)}`,
+      { body: manifest },
+    ]),
+  ),
+});
+
+const server = (config) => ({
+  enabled: true,
+  timeoutMs: 30000,
+  requiresApproval: true,
+  toolApprovalOverrides: {},
+  ...config,
+});
+
+/** An installed extension from the website catalog, as the app saves it. */
+export function catalogServer(id, overrides = {}) {
+  const manifest = extensionManifest(id);
+  return server({
+    id: manifest.serverId,
+    name: manifest.name,
+    type: "http",
+    url: manifest.templates[0].urlTemplate,
+    headers: {},
+    registryMetadata: {
+      displayName: manifest.name,
+      description: manifest.description,
+      version: "",
+      websiteUrl: manifest.websiteUrl,
+      iconUrl: manifest.iconUrl,
+      badges: manifest.categories,
+      searchText: manifest.name.toLowerCase(),
+      transportTypes: ["http"],
+      author: manifest.author,
+      pageUrl: manifest.pageUrl,
+      reviewed: true,
+    },
+    ...overrides,
+  });
+}
+
+export const customServer = (config) => server(config);
+
+/**
+ * Installs extensions. Each item is `{ server, tools?, signedIn?, needsSignIn? }`;
+ * online extensions answer with `tools` (names, or `{ name, title }`).
+ */
+export function extensions(list) {
+  const online = list.filter((item) => item.server.type === "http");
+  return {
+    localStorage: { "agent-one-MCP_SERVERS": list.map((item) => item.server) },
+    mcp: Object.fromEntries(
+      online.map((item) => [
+        item.server.url,
+        {
+          tools: (item.tools ?? []).map((tool) =>
+            typeof tool === "string" ? { name: tool } : tool,
+          ),
+          requiresSignIn: Boolean(item.needsSignIn),
+        },
+      ]),
+    ),
+    mcpTokens: online
+      .filter((item) => item.signedIn)
+      .map((item) => item.server.id),
+    mcpOAuth: online
+      .filter((item) => item.signedIn || item.needsSignIn)
+      .map((item) => item.server.url),
+  };
+}
+
+export const catalogTools = (id) => catalogEntry(id).tools;

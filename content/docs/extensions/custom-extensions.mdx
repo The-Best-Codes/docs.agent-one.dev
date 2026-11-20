@@ -3,7 +3,7 @@ title: Custom Extensions
 description: Add any local (STDIO) or remote (HTTP) MCP server to AgentOne.
 ---
 
-If an MCP server isn't in the registry, or you want to configure it yourself, add it as a custom extension.
+If an MCP server isn't on the [extensions page](https://www.agent-one.dev/extensions), or you want to configure it yourself, add it as a custom extension.
 
 Open **Extensions** from the account menu and click **Add Custom**.
 
@@ -11,7 +11,7 @@ Open **Extensions** from the account menu and click **Add Custom**.
 
 A local server is a program AgentOne runs on your computer.
 
-![The Add Custom Extension dialog set to STDIO (Local), with Name, Command, Environment Variables, and Timeout fields.](/images/docs/extensions/add-custom.png)
+![The Add Custom Extension dialog set to STDIO (Local), with Name, Command, Environment Variables, Timeout, and Require Approval By Default.](/images/docs/extensions/add-custom.png)
 
 To add it:
 
@@ -25,9 +25,10 @@ To add it:
 
 4. Add any **Environment Variables** the server needs, like API keys. Click **Add** for each one.
 5. Optionally change **Timeout (seconds)** (default: 30).
-6. Click **Add Custom**.
+6. Leave **Require Approval By Default** on to have AgentOne ask before using this server's tools, or turn it off. You can change this later. See [Tool Approvals](/docs/extensions/managing#tool-approvals).
+7. Click **Add Custom**.
 
-To have AgentOne ask before using this server's tools, turn on **Require Approval By Default** in the extension's **Advanced** settings after adding it. See [Tool Approvals](/docs/extensions/managing#tool-approvals).
+AgentOne adds the extension and opens its page.
 
 <Callout type="warn">
   Local servers run with the same access as your user account. Only add servers
@@ -38,7 +39,7 @@ To have AgentOne ask before using this server's tools, turn on **Require Approva
 
 A remote server is an MCP endpoint on the internet.
 
-![The Add Custom Extension dialog set to HTTP (Remote), with a name and URL filled in and an HTTP Headers section.](/images/docs/extensions/add-custom-http.png)
+![The Add Custom Extension dialog set to HTTP (Remote), with a name and URL filled in, an OAuth client ID field, and an HTTP Headers section.](/images/docs/extensions/add-custom-http.png)
 
 To add it:
 
@@ -49,13 +50,23 @@ To add it:
 
 If the server supports OAuth sign-in, you can connect your account after adding it. See [Signing In to an Extension](/docs/extensions/managing#signing-in-to-an-extension).
 
+### OAuth Client ID
+
+Most services that support sign-in set everything up for you, so you can leave **OAuth client ID** empty. Fill it in only if the service asks you to create your own OAuth app:
+
+1. Create an OAuth app in your account with the service.
+2. Use `http://127.0.0.1/callback` as the redirect address. AgentOne uses a different port each time, so the service needs to accept any port.
+3. Paste the app's client ID into **OAuth client ID**. If the app has a client secret, paste it into **OAuth client secret**, which appears once you enter a client ID.
+
+You can change these later under **Advanced** on the extension's page.
+
 ## Install from a Link
 
-Some websites offer an **Add to AgentOne** link that starts with `agent-one://mcp/install`. Clicking one opens AgentOne with the **Add Custom Extension** form already filled in.
+Some websites offer an **Add to AgentOne** link that starts with `agent-one://mcp/install`. Clicking one opens AgentOne with the **Add Custom Extension** form already filled in. (The **Install in AgentOne** button on agent-one.dev works differently. See [Installing Extensions](/docs/extensions/installing).)
 
 ![The Add Custom Extension dialog with the alert Extension details were auto-filled, and the Filesystem server's details filled in.](/images/docs/extensions/deep-link-prefill.png)
 
-AgentOne shows **Extension details were auto-filled** so you know to check them. Review the command or URL carefully before clicking **Add Custom**. To create your own install links, see [Deep Links](/docs/reference/deep-links#install-an-extension).
+AgentOne shows **Extension details were auto-filled** so you know to check them. Review the command or URL carefully before clicking **Add Custom**. To create your own install links, see [Deep Links](/docs/reference/deep-links#add-a-custom-extension).
 
 ## Popular Servers to Try
 
@@ -66,4 +77,4 @@ AgentOne shows **Extension details were auto-filled** so you know to check them.
 | Context7 (code documentation) | `npx -y @upstash/context7-mcp`                               |
 | Linear                        | `https://mcp.linear.app/mcp`                                 |
 
-You can find many more on the [MCP Registry](https://registry.modelcontextprotocol.io) or in **Extensions**.
+You can find many more on the [MCP Registry](https://registry.modelcontextprotocol.io) or the [extensions page](https://www.agent-one.dev/extensions).
