@@ -22,21 +22,21 @@ After you click **Install in AgentOne**, the app shows **Getting extension detai
 
 ## Missing Required Tool
 
-Local extensions need a program like `npx`, `uvx`, or `docker` to run. If the install window says the tool isn't installed, install it (see [the table on Installing Extensions](/docs/extensions/installing#missing-required-tool)), then click **Restart** on the extension's page.
+Local extensions need a program like `npx`, `uvx`, or `docker` to run. If the install window says the tool isn't installed, install it (see [the table on Installing Extensions](/docs/extensions/installing#missing-required-tool)), then click **⋮** on the extension's page and choose **Restart**.
 
-## The Extension Shows an Error
+## The Extension Couldn't Connect
 
-Open the extension's page. The error appears under **This extension couldn't load**.
+Open the extension's page. It says **This extension couldn't connect**. Open **Technical details** to see the error.
 
-- Click **Restart**.
+- Click **Try again**.
 - Open **Advanced** and check that the command or URL, and any API keys you entered, are correct. Fix them and click **Save**.
 - Increase the **Timeout (seconds)** under **Advanced** for slow-starting servers, especially the first time a package is downloaded.
 
-## Sign-in Needed
+## Sign In Needed
 
-The extension needs you to sign in to the service. Open the extension's page, click **Connect** next to **Account**, and finish signing in in your browser. See [Signing In to an Extension](/docs/extensions/managing#signing-in-to-an-extension).
+The extension needs you to sign in to the service. Open the extension's page, click **Sign in** under **Sign in to finish setting up**, and finish signing in in your browser. See [Signing In to an Extension](/docs/extensions/managing#signing-in-to-an-extension).
 
-## Connected, but No Tools Are Available
+## Connected, but No Tools Available
 
 The server is running but didn't offer any tools. This usually means you need to sign in, or the server needs extra configuration, like an API key. Check the extension's documentation.
 

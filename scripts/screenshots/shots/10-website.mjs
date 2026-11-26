@@ -19,70 +19,73 @@ async function scrollTo(page, locator, offset = 110) {
   await page.waitForTimeout(400);
 }
 
-function downloadShot(os, annotate) {
+// The download page shows one platform at a time, picked from the browser. `name` is the
+// platform's button under "Not on ...?", which switches to it.
+function downloadShot(os, name, annotate) {
   return {
-    id: `installation/download-${os.toLowerCase()}`,
+    id: `installation/download-${os}`,
     url: "https://www.agent-one.dev/download",
     viewport: tallViewport,
     settle: 2500,
     prepare: async (page) => {
       await dismissConsent(page);
-      await page.getByRole("tab", { name: os }).click();
-      await scrollTo(page, page.getByRole("tab", { name: os }), 190);
+      await page
+        .getByRole("button", { name, exact: true })
+        .click({ timeout: 3000 })
+        .catch(() => {});
+      await page.waitForTimeout(1200);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(400);
     },
     annotate,
     textured: true,
     crop: async (page, h) => {
       const r = await h.rect(
-        [page.getByRole("tablist"), page.getByText("GitHub releases")],
-        48,
+        [page.getByText(/^Version \d/), page.getByText(/^Need help\?/)],
+        0,
       );
-      return { ...r, height: r.height + 56 };
+      return { x: 0, y: r.y - 64, width: 1200, height: r.height + 64 + 48 };
     },
   };
 }
 
+const otherDownload = (page, name) =>
+  page.getByRole("link", { name, exact: true });
+
 export default [
-  { ...downloadShot("macOS"), id: "installation/download-macos-plain" },
-  downloadShot("macOS", async (page, h) => [
-    await h.box(page.getByRole("tab", { name: "macOS" }), "1", { anchor: "l" }),
+  { ...downloadShot("macos", "Mac"), id: "installation/download-macos-plain" },
+  downloadShot("macos", "Mac", async (page, h) => [
     await h.pin(
       page.getByRole("link", { name: "Download Apple Silicon (.dmg)" }),
-      "2",
+      "1",
       { anchor: "l", leader: 44 },
     ),
-    await h.pin(
-      page.getByRole("link", { name: "Download Intel (.dmg)" }),
-      "3",
-      { anchor: "l", leader: 44 },
-    ),
-  ]),
-  downloadShot("Windows", async (page, h) => [
-    await h.box(page.getByRole("tab", { name: "Windows" }), "1", {
-      anchor: "t",
-    }),
-    await h.pin(page.getByRole("link", { name: /Microsoft Store/ }), "2", {
-      anchor: "l",
+    await h.pin(otherDownload(page, "Intel (.dmg)"), "2", {
+      anchor: "r",
       leader: 44,
-    }),
-    await h.pin(page.getByText("More download options"), "3", {
-      anchor: "l",
-      leader: 44,
-      gap: 14,
     }),
   ]),
-  downloadShot("Linux", async (page, h) => [
-    await h.box(page.getByRole("tab", { name: "Linux" }), "1", { anchor: "r" }),
-    await h.pin(page.getByRole("link", { name: "Download AppImage" }), "2", {
+  downloadShot("windows", "Windows", async (page, h) => [
+    await h.pin(page.getByRole("link", { name: /Microsoft Store/ }), "1", {
       anchor: "l",
       leader: 44,
     }),
-    await h.pin(page.getByRole("link", { name: /\.deb/ }), "3", {
+    await h.pin(otherDownload(page, "Installer (.exe)"), "2", {
+      anchor: "r",
+      leader: 44,
+    }),
+  ]),
+  downloadShot("linux", "Linux", async (page, h) => [
+    await h.pin(page.getByRole("link", { name: "Download AppImage" }), "1", {
       anchor: "l",
       leader: 44,
     }),
-    await h.pin(page.getByRole("link", { name: /\.rpm/ }), "4", {
-      anchor: "l",
+    await h.pin(otherDownload(page, ".deb (Debian/Ubuntu)"), "2", {
+      anchor: "b",
+      leader: 30,
+    }),
+    await h.pin(otherDownload(page, ".rpm (Fedora/RHEL)"), "3", {
+      anchor: "r",
       leader: 44,
     }),
   ]),

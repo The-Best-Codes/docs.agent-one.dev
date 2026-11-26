@@ -251,37 +251,25 @@ export default [
       return { x: 0, y: r.y - 24, width: 1000, height: r.height + 24 + 44 };
     },
     annotate: async (page, h) => [
-      await h.pin(
-        page.getByRole("button", { name: "Restart extension" }),
-        "1",
-        {
-          anchor: "t",
-          leader: 14,
-        },
-      ),
-      await h.pin(page.getByRole("button", { name: "Uninstall" }), "2", {
+      await h.pin(page.getByRole("switch", { name: /on or off$/ }), "1", {
         anchor: "t",
         leader: 14,
       }),
-      await h.pin(page.locator("[id^=enabled-]"), "3", {
+      await h.pin(page.getByRole("button", { name: "More options" }), "2", {
+        anchor: "t",
+        leader: 14,
+      }),
+      await h.pin(page.locator("[id^=approval-]"), "3", {
         anchor: "r",
         leader: 22,
       }),
-      await h.pin(page.getByRole("button", { name: "Disconnect" }), "4", {
-        anchor: "r",
-        leader: 22,
-      }),
-      await h.pin(page.locator("[id^=approval-]"), "5", {
-        anchor: "r",
-        leader: 22,
-      }),
-      await h.pin(page.locator("[id^=tool-approval-]").first(), "6", {
+      await h.pin(page.locator("[id^=tool-approval-]").first(), "4", {
         anchor: "r",
         leader: 22,
       }),
       await h.pin(
         await h.text(page.getByText("Advanced", { exact: true })),
-        "7",
+        "5",
         { anchor: "r", leader: 22 },
       ),
     ],

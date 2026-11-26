@@ -3,11 +3,13 @@ title: Sync & Privacy
 description: What AgentOne syncs between your devices, what stays on your computer, and where your data goes.
 ---
 
-AgentOne is private by default. Your chats, files, and API keys are stored on your computer, and messages only leave it to reach the model you choose (see [Where Your Messages Go](#where-your-messages-go)). If you sign in, AgentOne can sync your **settings** across devices. On a paid plan, it can also sync your **API keys and providers**, encrypted with a passphrase only you know.
+AgentOne is private by default. Your chats, files, and API keys are stored on your computer, and messages only leave it to reach the model you choose (see [Where Your Messages Go](#where-your-messages-go)). If you sign in, AgentOne can sync your **settings** across devices. On a paid plan, it can also sync your **API keys and providers**, encrypted with a passphrase only you know, and your **chats**.
+
+All of the sync controls are in `Settings` -> `Sync`.
 
 ## Turn Settings Sync On or Off
 
-Settings sync is on by default when you're signed in. To change it, open `Settings` -> `Account` and use **Synchronize my settings**.
+Settings sync is on by default when you're signed in. To change it, open `Settings` -> `Sync` and use **Synchronize my settings**.
 
 When you turn it back on, AgentOne explains what will happen:
 
@@ -52,7 +54,7 @@ Here's what syncs:
 
     #### Turn on the switch
 
-    Open `Settings` -> `Account` and turn on **Sync keys and providers**.
+    Open `Settings` -> `Sync` and turn on **Sync keys and providers**.
 
 </Step>
 <Step>
@@ -82,7 +84,7 @@ Here's what syncs:
 
 ### Add Another Device
 
-On your other device, sign in, open `Settings` -> `Account`, and turn on **Sync keys and providers**. AgentOne asks for your passphrase. Enter it and click **Unlock**. You can also click **Use recovery key instead**.
+On your other device, sign in, open `Settings` -> `Sync`, and turn on **Sync keys and providers**. AgentOne asks for your passphrase. Enter it and click **Unlock**. You can also click **Use recovery key instead**.
 
 You enter the passphrase once per device. After that, AgentOne keeps the key in your system's secure keychain, next to your API keys.
 
@@ -98,13 +100,75 @@ If you lost both, click **Lost both?**, then **Delete and start over**. This del
 
 Turn off **Sync keys and providers**. Your keys and providers stay on this device, and it stops sending and receiving changes.
 
+## Sync Your Chats
+
+**Chat sync** keeps your chats the same on every device you're signed in to, which also works as a backup. It requires a Pro plan or higher (see [Plans & Credits](/docs/account/plans-and-credits)) and is off by default.
+
+### Turn On Chat Sync
+
+Open `Settings` -> `Sync` and choose an option under **Sync chats**:
+
+| Option                  | What syncs                                                                                                    |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **Off**                 | Nothing. Chats stay on this device. This is the default.                                                      |
+| **All chats**           | Every chat, except chats in projects. You can stop syncing any single chat from its menu.                     |
+| **Only chats I choose** | Only the chats where you turn on **Sync This Chat**. See [Choose Which Chats Sync](#choose-which-chats-sync). |
+
+When you switch from **Off**, AgentOne explains what will happen:
+
+![The Sync all your chats dialog, listing what happens when chats sync, with Cancel and Turn on sync buttons.](/images/docs/account/enable-chat-sync.png)
+
+- If a chat is changed on two devices before they sync, the most recent version is kept and the other one is replaced.
+- Deleting a chat on one device deletes it on your other devices too.
+- Chats in [projects](/docs/chats/projects) stay on the device they're on and aren't synced.
+
+Click **Turn on sync** to finish. Choose the same option on your other devices, since **Sync chats** is set separately on each one.
+
+If you're on the Free plan, the dialog offers an **Upgrade** button instead.
+
+### When Chats Sync
+
+- Changes you make upload a few seconds after you stop changing a chat.
+- AgentOne checks for changes from your other devices when you open it or switch back to it, every 5 minutes while it's open and in front, and every 30 minutes in the background.
+- When you open a chat that has a newer version on another device, AgentOne shows **Syncing latest version** above the message box, and you can send a message as soon as it's up to date.
+
+### Check Sync Progress
+
+Under **Sync chats**, **Chats synced** shows how many of your chats are synced, how many are waiting to upload or download, and when the last sync happened.
+
+![The Chats card in Sync settings with Sync chats set to All chats and the Chats synced count.](/images/docs/account/chat-sync.png)
+
+- **Chat sync failed** means AgentOne couldn't reach the sync server. It keeps retrying by itself.
+- **Chat sync storage is full** means you've used your plan's storage (10 GB on Pro, 50 GB on Ultra, and 1 TB on Hyper). New changes won't upload until you delete synced chats or upgrade your plan.
+- A very large chat can be too large to sync. It stays on its device, and **Chats synced** tells you how many chats that applies to.
+
+### Choose Which Chats Sync
+
+Open a chat's menu in the sidebar (see [Chat Menu](/docs/chats/managing-chats#chat-menu)). While chat sync is on, the menu has an entry that shows the chat's sync status:
+
+| Status                | Meaning                                                        |
+| --------------------- | -------------------------------------------------------------- |
+| **Synced**            | The chat is up to date in your account.                        |
+| **Waiting to Sync**   | The chat has changes that haven't uploaded yet.                |
+| **Syncing…**          | AgentOne is downloading a newer version.                       |
+| **Not Syncing**       | Sync is turned off for this chat, or the chat is in a project. |
+| **Too Large to Sync** | The chat is too large to upload. It stays on this device.      |
+
+Open the entry to see which device the chat was first synced from, which device it was last synced from, and when. Check or uncheck **Sync This Chat** to start or stop syncing that chat.
+
+Each device shows up by its **Device name**, which you can change in `Settings` -> `Account`. Until you set one, AgentOne uses your computer's name.
+
+### Turn Off Chat Sync
+
+Set **Sync chats** to **Off**. Your chats stay on this device, and it stops sending and receiving changes.
+
 ## What Stays on Each Device
 
 These stay on your computer:
 
 | Data                                                                                                       | Where it's stored                             |
 | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| Chats and [projects](/docs/chats/projects)                                                                 | A local database on your computer             |
+| Chats, unless you turn on [chat sync](#sync-your-chats), and [projects](/docs/chats/projects)              | A local database on your computer             |
 | Dragged or pasted [attachments](/docs/chats#attach-files)                                                  | Your system's temporary folder                |
 | API keys, unless you turn on [encrypted sync](#sync-your-api-keys-and-providers)                           | Your system's secure keychain                 |
 | Your sign-in token                                                                                         | Your system's secure keychain                 |
@@ -114,11 +178,6 @@ These stay on your computer:
 | Custom fonts and custom background images                                                                  | Local app storage                             |
 | The default model for new chats                                                                            | Local app storage                             |
 | [Instruction files](/docs/chats/personalization#instruction-files) and [skill](/docs/agent/skills) folders | Local app storage                             |
-
-<Callout title="Chat sync is in beta">
-  Chat sync is planned for paid plans and is rolling out in beta. Until it's
-  available on your account, your chats stay on the device you had them on.
-</Callout>
 
 See [Data Locations](/docs/reference/data-locations) for the exact folders on each operating system.
 

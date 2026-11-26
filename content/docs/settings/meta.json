@@ -3,6 +3,7 @@
   "icon": "Settings",
   "pages": [
     "account",
+    "sync",
     "appearance",
     "chats",
     "keyboard-shortcuts",

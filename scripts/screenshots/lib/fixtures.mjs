@@ -98,12 +98,12 @@ export const lisbonChat = {
         { type: "step-start" },
         { type: "text", text: LISBON_ANSWER, state: "done" },
       ],
-      usage(96000, 1180),
+      usage(37500, 1180),
     ),
     user("Is there a good day trip if the weather is nice on Sunday?"),
     assistant(
       "Yes! **Sintra** is the classic choice. It's about 40 minutes by train from Rossio station, and the Pena Palace and Quinta da Regaleira are both worth the trip. If you'd rather stay by the sea, **Cascais** is a relaxed beach town on the same coast.",
-      usage(118000, 240),
+      usage(46000, 240),
     ),
   ],
 };

@@ -5,44 +5,46 @@ description: Sign in to extensions, set tool approvals, change their settings, r
 
 Open the account menu and click **Extensions** to see the extensions you've installed. Each one has a switch to turn it on or off. Click an extension's name or **Details** to open its page.
 
-![Linear's page in AgentOne, with Restart and Uninstall buttons, General settings, an About card, a list of tools with switches, and an Advanced section.](/images/docs/extensions/detail.png)
+![Linear's page in AgentOne, with a switch and a More options button at the top, a Tools card with a switch for each tool, an About card, and an Advanced section.](/images/docs/extensions/detail.png)
 
-1. **Restart** reloads the extension. It's handy after you install a missing tool.
-2. **Uninstall** removes the extension.
-3. **Turn on** lets AgentOne use the extension's tools. Turn it off to stop using an extension without uninstalling it.
-4. **Account** shows whether you're signed in to the service, with a **Connect** or **Disconnect** button. It only appears for online extensions that support signing in.
-5. **Ask before running tools** asks you before any of this extension's tools run.
-6. **Tools** lists the extension's tools, with a switch for each one. See [Tool Approvals](#tool-approvals).
-7. **Advanced** has the extension's name, command or URL, and timeout. See [Change an Extension's Settings](#change-an-extensions-settings).
+1. The switch turns the extension on or off. Turn it off to stop using an extension without uninstalling it.
+2. **More options** (**⋮**) has **Restart**, which reloads the extension, **Sign in** or **Sign out** for online extensions that support signing in, and **Uninstall**.
+3. **Ask before using tools** makes AgentOne check with you before it uses any of this extension's tools.
+4. The list under **Or choose for each tool** has a switch for each tool. See [Tool Approvals](#tool-approvals).
+5. **Advanced** has the extension's name, command or URL, and timeout. See [Change an Extension's Settings](#change-an-extensions-settings).
 
-The **About** card shows who made the extension, its version and categories, and a **View on agent-one.dev** link to its page on the website. Custom extensions don't have one.
+The **Tools** card appears once the extension is connected. The **About** card shows who made the extension, its version and categories, and a **View on agent-one.dev** link to its page on the website. Custom extensions don't have one.
 
 ## Status Messages
 
 The extension's status appears under its name, and on its card in the list.
 
-| Status                                    | Meaning                                                                                                                         |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| **Connected**                             | Ready to use. The extension's page also shows how many tools are available.                                                     |
-| **Starting**, **Connecting**, **Loading** | AgentOne is starting the extension.                                                                                             |
-| **Sign-in needed**                        | Sign in to the service to load the extension's tools. See below.                                                                |
-| **Error**                                 | Something went wrong. The extension's page shows the error. See [Troubleshooting Extensions](/docs/troubleshooting/extensions). |
-| **Off**                                   | You turned it off.                                                                                                              |
+| Status               | Meaning                                                                                                                                                  |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Connected**        | Ready to use. The extension's page also shows how many tools are available.                                                                              |
+| **Connecting**       | AgentOne is getting the extension ready.                                                                                                                 |
+| **Sign in needed**   | Sign in to your account with the service before AgentOne can use the extension. See below.                                                               |
+| **Couldn't connect** | Something went wrong. The extension's page says **This extension couldn't connect**. See [Troubleshooting Extensions](/docs/troubleshooting/extensions). |
+| **Off**              | You turned it off.                                                                                                                                       |
 
-If the status is **Connected** but the page says **Connected, but no tools are available**, the server is running but didn't offer any tools. You may need to sign in or configure it.
+If the status is **Connected · No tools available**, the server is running but didn't offer any tools. You may need to sign in or configure it.
+
+If a local extension crashes or exits, AgentOne restarts it the next time it uses one of that extension's tools.
 
 ## Signing In to an Extension
 
 Many online extensions, like Linear, Notion, and Canva, need you to sign in to your account with the service.
 
-1. Open the extension's page.
-2. Next to **Account**, click **Connect**.
+1. Open the extension's page. It shows **Sign in to finish setting up**.
+2. Click **Sign in**.
 3. Your browser opens the service's sign-in page. Sign in and approve access.
-4. Return to AgentOne. **Account** changes to **Connected**.
+4. Return to AgentOne. The status changes to **Connected**.
 
-AgentOne also shows a **Connect** reminder in the corner of the window when an extension needs you to sign in.
+AgentOne also shows a **Sign in** reminder in the corner of the window when an extension needs you to sign in.
 
-To sign out, click **Disconnect**.
+Some extensions work without an account but unlock more when you sign in. Their status shows **Sign in for full access** next to **Connected**.
+
+To sign out, click **⋮** on the extension's page and choose **Sign out**.
 
 <Callout>
   If you see "This server's authorization provider does not support automatic
@@ -53,18 +55,18 @@ To sign out, click **Disconnect**.
 
 ## Tool Approvals
 
-Extension tools ask before running by default. On the extension's page you can:
+Extension tools ask before running by default. In the **Tools** card on the extension's page you can:
 
-- Turn off **Ask before running tools** to let all of this extension's tools run without asking.
-- Use the switches under **Tools** to decide for each tool. For example, you might let "search issues" run freely but ask before "delete issue."
+- Turn off **Ask before using tools** to let all of this extension's tools run without asking.
+- Use the switches under **Or choose for each tool** to decide for each tool. For example, you might let "search issues" run freely but ask before "delete issue."
 
-Each tool shows **Default** until you change it, which means it follows **Ask before running tools**. After you change it, it shows **Always ask** or **Never ask**. Changes are saved right away.
+Each tool shows **Default** until you change it, which means it follows **Ask before using tools**. After you change it, it shows **Always ask** or **Never ask**. Changes are saved right away.
 
 A chat's [Tool Behavior](/docs/agent/tools-and-approvals#tool-behavior) setting can override these: **Always ask** asks before every tool, **YOLO** never asks, and **Auto** lets a model check tools that require approval before asking you. See [Auto Mode](/docs/agent/auto-mode).
 
 ## Change an Extension's Settings
 
-Open **Advanced** on the extension's page to change:
+Most people never need to change these. Open **Advanced** on the extension's page to change:
 
 - **Name**
 - **Command** and **Environment Variables** for a local extension, or **URL** and **HTTP Headers** for an online one. This is where you update an API key.
@@ -75,4 +77,4 @@ Click **Save** to apply your changes, or **Discard** to undo them.
 
 ## Uninstall an Extension
 
-Click **Uninstall** on the extension's page and confirm. To stop using an extension for a while without removing its settings, turn it off instead.
+Click **⋮** on the extension's page, choose **Uninstall**, and confirm. To stop using an extension for a while without removing its settings, turn it off instead.

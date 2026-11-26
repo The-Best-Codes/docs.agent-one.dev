@@ -8,6 +8,7 @@ import {
   ollama,
   settings,
   signedIn,
+  NOW,
 } from "../lib/scene.mjs";
 
 const scene = (...extra) =>
@@ -38,6 +39,33 @@ const encryptedSync = {
       wrappedKeys: [],
       recoveryKey: "7K2M-QX9D-4HTV-B6WN-R3FJ-8YPC-L5GA-2ZES",
     },
+  },
+};
+// Chat sync turned on, with every chat already uploaded from this device.
+const DEVICE = { id: "device-demo", name: "Alex's MacBook Pro" };
+const chatSync = {
+  http: {
+    [`${SYNC}/chats`]: {
+      body: { chats: [], rev: allChats.length, hasMore: false },
+    },
+  },
+  ipc: { device_display_name: DEVICE.name },
+  localStorage: {
+    "agent-one-chat-sync-mode": "all",
+    "agent-one-device-id": DEVICE.id,
+    "agent-one-chat-sync-state": {
+      userId: "u1",
+      cursor: allChats.length,
+      lastSyncedAt: NOW - 2 * 60 * 1000,
+    },
+  },
+  sql: {
+    app: allChats.map(
+      (chat, index) =>
+        `INSERT INTO chat_sync (chat_id, rev, remote_rev, local_version, synced_version, first_device_id, first_device_name, last_device_id, last_device_name, last_synced_at, updated_at)
+         VALUES ('${chat.id}', ${index + 1}, ${index + 1}, 1, 1, '${DEVICE.id}', '${DEVICE.name.replace("'", "''")}', '${DEVICE.id}', '${DEVICE.name.replace("'", "''")}', ${NOW - 2 * 60 * 1000}, ${NOW - 2 * 60 * 1000})
+         ON CONFLICT(chat_id) DO UPDATE SET rev = excluded.rev, remote_rev = excluded.remote_rev, synced_version = chat_sync.local_version, first_device_id = excluded.first_device_id, first_device_name = excluded.first_device_name, last_device_id = excluded.last_device_id, last_device_name = excluded.last_device_name, last_synced_at = excluded.last_synced_at;`,
+    ),
   },
 };
 const openEncryptedSync = async (page) => {
@@ -202,7 +230,7 @@ export default [
       }
       return [
         await h.pin(
-          page.getByRole("button", { name: /Back to Chat/ }).first(),
+          page.getByRole("button", { name: "Back", exact: true }).first(),
           "1",
           { anchor: "l" },
         ),
@@ -229,6 +257,22 @@ export default [
     },
   }),
   section("settings/account", "section-account-card-0", { height: 1200 }),
+  section("settings/sync", "section-sync", { height: 1200 }),
+  section("account/chat-sync", "section-sync-card-1", {
+    height: 1200,
+    scene: scene(profile, chatSync),
+  }),
+  dialogShot({
+    id: "account/enable-chat-sync",
+    route: "/settings",
+    scene: scene(),
+    prepare: async (page) => {
+      await page.getByRole("combobox", { name: "Sync chats" }).click();
+      await page.waitForTimeout(400);
+      await page.getByRole("option", { name: "All chats" }).click();
+      await page.waitForTimeout(700);
+    },
+  }),
   dialogShot({
     id: "account/enable-sync",
     route: "/settings",
