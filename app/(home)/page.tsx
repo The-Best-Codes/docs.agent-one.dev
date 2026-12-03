@@ -1,6 +1,8 @@
 import { type Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import heroDark from "@/public/images/docs/overview/hero-dark.png";
+import hero from "@/public/images/docs/overview/hero.png";
 import { buttonVariants } from "@/components/ui/button";
 
 export const metadata: Metadata = {
@@ -57,19 +59,17 @@ export default function HomePage() {
       </div>
       <div className="mt-12 w-full max-w-5xl">
         <Image
-          src="/images/docs/overview/hero.png"
+          src={hero}
           alt="The AgentOne desktop app with a chat open."
-          width={2832}
-          height={2154}
+          placeholder="blur"
           sizes="(min-width: 1024px) 1024px, 100vw"
           fetchPriority="high"
           className="w-full h-auto dark:hidden"
         />
         <Image
-          src="/images/docs/overview/hero-dark.png"
+          src={heroDark}
           alt="The AgentOne desktop app in dark mode with a chat open."
-          width={2832}
-          height={2154}
+          placeholder="blur"
           sizes="(min-width: 1024px) 1024px, 100vw"
           fetchPriority="high"
           className="w-full h-auto hidden dark:block"
