@@ -11,7 +11,7 @@ const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
 export const NOW = Date.now();
 /** The app version the screenshots show. Keep in step with the agent-one checkout. */
-export const APP_VERSION = "1.3.1";
+export const APP_VERSION = "1.3.2";
 
 const PRO_PRODUCT = "30fdb516-8321-40db-b7f3-383ff25fca96";
 const FREE_PRODUCT = "5c5c6d84-43dc-4a87-9a0f-23ee080af1b7";

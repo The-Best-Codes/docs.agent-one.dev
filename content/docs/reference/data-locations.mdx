@@ -20,7 +20,7 @@ Your chats and scheduled agents are stored here:
 | `agent-one.db` | Your chats, their search index, and your [projects](/docs/chats/projects) |
 | `crons.json`   | Your [scheduled agents](/docs/agent/scheduled-agents)                     |
 
-The downloaded [model list](/docs/models/model-metadata) (`model-directory.json`), custom fonts (`custom-fonts/`), and custom chat backgrounds (`chat-backgrounds/`) are stored in the app's local data folder. On macOS that's the same folder as above. On Windows it's `%LOCALAPPDATA%\dev.agent-one\`, and on Linux `~/.local/share/dev.agent-one/`.
+The downloaded [model list](/docs/models/model-metadata) (`model-directory.json`), custom fonts (`custom-fonts/`), custom chat backgrounds (`chat-backgrounds/`), and extensions installed from [`.mcpb` files](/docs/extensions/custom-extensions#install-from-a-mcpb-file) (`extensions/`) are stored in the app's local data folder. On macOS that's the same folder as above. On Windows it's `%LOCALAPPDATA%\dev.agent-one\`, and on Linux `~/.local/share/dev.agent-one/`.
 
 Copies of files you drag or paste into the message box to [attach](/docs/chats#attach-files) them are saved in an `agent-one/attachments/` folder inside your system's temporary folder. Your system may delete them later.
 
@@ -57,6 +57,8 @@ Each [scheduled agent](/docs/agent/scheduled-agents) is also registered with you
 | macOS   | A `launchd` agent in `~/Library/LaunchAgents/`      |
 | Windows | A task in Task Scheduler                            |
 | Linux   | A `systemd` user timer in `~/.config/systemd/user/` |
+
+In the Microsoft Store version, scheduled task files are kept in `%USERPROFILE%\.agent-one\native-cron\` so they can run outside the Store app's sandbox.
 
 AgentOne manages these for you. Use the [Scheduled Agents page](/docs/agent/scheduled-agents) to change or delete them instead of editing them by hand.
 

@@ -296,7 +296,7 @@ export default [
   {
     id: "quickstart/onboarding-providers",
     route: "/onboarding",
-    viewport: { width: 1100, height: 900 },
+    viewport: { width: 1100, height: 1300 },
     scene: onboarding(),
     prepare: async (page) => {
       await page.getByRole("button", { name: "Get Started" }).click();

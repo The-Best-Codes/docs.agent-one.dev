@@ -34,6 +34,7 @@ LLMTR
 LMNT
 lmstudio
 LOCALAPPDATA
+mcpb
 Mixlayer
 Moark
 modelcontextprotocol

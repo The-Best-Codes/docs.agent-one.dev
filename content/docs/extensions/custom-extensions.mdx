@@ -1,11 +1,11 @@
 ---
 title: Custom Extensions
-description: Add any local (STDIO) or remote (HTTP) MCP server to AgentOne.
+description: Add any local (STDIO) or remote (HTTP) MCP server to AgentOne, or install one from a .mcpb file.
 ---
 
 If an MCP server isn't on the [extensions page](https://www.agent-one.dev/extensions), or you want to configure it yourself, add it as a custom extension.
 
-Open **Extensions** from the account menu and click **Add Custom**.
+Open **Extensions** from the account menu and click **Add Custom**. If you have a `.mcpb` file, see [Install from a .mcpb File](#install-from-a-mcpb-file).
 
 ## Local Server (STDIO)
 
@@ -60,13 +60,29 @@ Most services that support sign-in set everything up for you, so you can leave *
 
 You can change these later under **Advanced** on the extension's page.
 
+## Install from a .mcpb File
+
+Some extensions are shared as `.mcpb` files (MCP Bundles), a single file with everything the extension needs to run on your computer. To install one, either:
+
+- On macOS and Windows, double-click the `.mcpb` file to open it in AgentOne.
+- On any computer, including Linux, go to **Extensions**, click **Add Custom**, then click **Import File** and choose the file.
+
+AgentOne opens an install window with the extension's name and any settings it needs. Settings can be text, numbers, **Yes** or **No** choices, hidden fields for secrets like API keys, and file or folder paths with **Browse** or **Add** buttons.
+
+Because a `.mcpb` file can come from anywhere, the window warns you that the extension isn't from the AgentOne extensions page and can run any program and read or change any file on your device. Check **I trust the developer of this extension** to turn on **Install**.
+
+- If the file doesn't support your operating system, AgentOne won't install it.
+- If you open a **different version** of a bundle you already have, the install window opens with your current name, timeout, approval setting, and settings filled in. Click **Install** to replace it with that version. AgentOne keeps whether it's on and your per-tool approval choices, then restarts it.
+- If you open the **same version**, AgentOne tells you it's already installed and opens its page.
+- Removing a bundle extension also deletes its files from your computer.
+
 ## Install from a Link
 
 Some websites offer an **Add to AgentOne** link that starts with `agent-one://mcp/install`. Clicking one opens AgentOne with the **Add Custom Extension** form already filled in. (The **Install in AgentOne** button on agent-one.dev works differently. See [Installing Extensions](/docs/extensions/installing).)
 
-![The Add Custom Extension dialog with the alert Extension details were auto-filled, and the Filesystem server's details filled in.](/images/docs/extensions/deep-link-prefill.png)
+![The Add Custom Extension dialog with the alert A link filled in these details, and the Filesystem server's details filled in.](/images/docs/extensions/deep-link-prefill.png)
 
-AgentOne shows **Extension details were auto-filled** so you know to check them. Review the command or URL carefully before clicking **Add Custom**. To create your own install links, see [Deep Links](/docs/reference/deep-links#add-a-custom-extension).
+AgentOne shows **A link filled in these details**, with a warning about what the extension can access. Review the command or URL carefully. To add it, check **I trust the developer of this extension**, then click **Add Custom**. To create your own install links, see [Deep Links](/docs/reference/deep-links#add-a-custom-extension).
 
 ## Popular Servers to Try
 

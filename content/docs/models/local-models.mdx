@@ -1,17 +1,17 @@
 ---
 title: Local Models
-description: Run models on your own computer with Ollama or LM Studio, for free and fully offline.
+description: Run models on your own computer with Ollama, LM Studio, or Llama, for free and fully offline.
 ---
 
-Local models run entirely on your computer. They're free, work offline, and your messages never leave your machine. AgentOne has built-in support for [Ollama](https://ollama.com) and [LM Studio](https://lmstudio.ai), and both are turned on by default.
+Local models run entirely on your computer. They're free, work offline, and your messages never leave your machine. AgentOne has built-in support for [Ollama](https://ollama.com), [LM Studio](https://lmstudio.ai), and [Llama](https://llama.app), and all three are turned on by default.
 
 ## How It Works
 
-Every time AgentOne starts, it checks whether Ollama or LM Studio is running and adds their models to the model selector automatically. Start your local server, then open (or restart) AgentOne.
+Every time AgentOne starts, it checks whether Ollama, LM Studio, or Llama is running and adds their models to the model selector automatically. Start your local server, then open (or restart) AgentOne.
 
 Manage local providers in `Settings` -> `Providers` -> **Local**.
 
-![The Local providers card with Ollama and LM Studio, each with a configure button and a switch.](/images/docs/models/local-providers.png)
+![The Local providers card with Ollama, LM Studio, and Llama, each with a configure button and a switch.](/images/docs/models/local-providers.png)
 
 ## Ollama
 
@@ -84,6 +84,12 @@ LM Studio's default base URL in AgentOne is `http://127.0.0.1:1234/v1`.
 
 AgentOne reads each model's name, context length, and whether it supports images, tools, and reasoning from LM Studio, so you usually don't need to set these yourself.
 
+## Llama
+
+Install [Llama](https://llama.app), download a model, and start its local server. Then quit and reopen AgentOne. Your models appear under **Llama** in the model selector.
+
+Llama's default base URL in AgentOne is `http://127.0.0.1:9931/v1`. Change it from the gear next to **Llama** if your server uses another port.
+
 ## Tips for Local Models
 
 - **Pick a model that supports tools** for agent tasks like web search, files, and commands. Smaller models may chat fine but struggle with tools.
@@ -96,7 +102,7 @@ For a full walkthrough, see [Guide: Local LLMs with Ollama](/docs/guides/local-a
 
 ### My local models don't show up
 
-- Make sure Ollama or LM Studio is running **before** you open AgentOne, then restart AgentOne.
+- Make sure Ollama, LM Studio, or Llama is running **before** you open AgentOne, then restart AgentOne.
 - In LM Studio, make sure the server is started and a model is loaded.
 - Check that the provider is turned on in `Settings` -> `Providers` -> **Local**, and that the base URL matches your server.
 - Open the provider's settings and click **Auto** to search for models again.

@@ -334,7 +334,7 @@ export default [
   dialogShot({
     id: "extensions/deep-link-prefill",
     route: `/extensions?mcpName=${encodeURIComponent("Filesystem")}&mcpType=stdio&mcpCommand=${encodeURIComponent("npx -y @modelcontextprotocol/server-filesystem ~/Documents")}`,
-    viewport: { width: 1200, height: 1200 },
+    viewport: { width: 1200, height: 1500 },
     scene: scene(),
   }),
 
@@ -513,26 +513,12 @@ export default [
   },
 
   // Updates
-  dialogShot({
-    id: "installation/update-available",
-    route: "/chat",
-    scene: scene({
-      update: {
-        rid: 1,
-        currentVersion: "1.2.2",
-        version: "1.3.0",
-        date: "2026-11-17",
-        body: "Bug fixes and improvements.",
-        rawJson: {},
-      },
-    }),
-  }),
   {
     id: "installation/updated",
     route: "/chat",
     viewport: { width: 1200, height: 760 },
     scene: scene({
-      localStorage: { "agent-one-release-notes-last-seen-version": "1.2.2" },
+      localStorage: { "agent-one-release-notes-last-seen-version": "1.3.1" },
     }),
     settle: 3500,
     css: "#root{visibility:hidden !important} [data-sonner-toaster],[data-sonner-toaster] *{visibility:visible !important}",

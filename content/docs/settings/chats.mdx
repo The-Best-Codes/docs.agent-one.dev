@@ -73,14 +73,15 @@ Analyzing a file sends it to that model's provider, and uses credits or costs mo
 
 Choose how AgentOne names new chats.
 
-![The Titles card with Generation Method, Max Output Tokens, Fallback Method, Character Limit, and Fallback Phrase.](/images/docs/settings/titles.png)
+![The Titles card with Generation Method, Title model, Max Output Tokens, Fallback Method, Character Limit, and Fallback Phrase.](/images/docs/settings/titles.png)
 
 | Setting               | What it does                                                                                                 | Default            |
 | --------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------ |
 | **Generation Method** | **AI generated**, **First user message**, **First assistant message**, or **Custom phrase**.                 | AI generated       |
+| **Title model**       | Which model writes AI titles. Only shown when titles are AI generated.                                       | Same as chat model |
 | **Max Output Tokens** | How many tokens the AI can use to write a title. Set it to **No limit** if titles fail with thinking models. | 10,240             |
 | **Fallback Method**   | What to show while the AI title is being written, and to keep if it fails.                                   | First user message |
 | **Character Limit**   | The longest a title can be.                                                                                  | 50                 |
 | **Fallback Phrase**   | Used when the chosen message has no text.                                                                    | New chat           |
 
-AI titles are written by the same model you're chatting with. You can rename any chat later from its menu.
+AI titles are written by the model you're chatting with, unless you pick a **Title model**, such as a smaller or faster one. If the title model you picked becomes unavailable, AgentOne uses the chat model instead. The **Generate title using AI** button in the rename window uses the same model. You can rename any chat later from its menu.

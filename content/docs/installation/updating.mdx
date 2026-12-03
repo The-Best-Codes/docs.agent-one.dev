@@ -3,24 +3,35 @@ title: Updating AgentOne
 description: How AgentOne updates itself, how to check for updates, and where to read what's new.
 ---
 
-AgentOne checks for updates each time it starts. When a new version is available, you'll see an **Update Available** window.
+AgentOne checks for updates when it starts and every 4 hours while it's open. By default, it downloads new versions in the background and lets you know when one is ready.
 
-![The Update Available dialog with a Remind me in 1 day button, a menu for other reminder times, and an Update button.](/images/docs/installation/update-available.png)
+## Automatic Updates
 
-- Click **Update** to go to the update controls in `Settings` -> `Help & Updates`, then click **Download & Install**. AgentOne shows the download progress, installs the update, and restarts.
-- Click **Remind me in 1 day** to be reminded tomorrow, or use the arrow next to it to choose **3 days**, **1 week**, or **2 weeks**.
+**Automatically download and install updates** in `Settings` -> `Help & Updates` -> **App** is on by default. When a new version is downloaded, AgentOne shows a notification:
+
+- **On macOS** (when your user account owns AgentOne and can write to its folder without a password prompt) **and on Linux AppImage installs**, the update installs in the background. The notification says the new version will be used next time you open AgentOne, with a **Restart now** button if you want it right away.
+- **On Windows, on macOS when an admin password is needed, and on Linux `.deb` or `.rpm` installs**, the notification has an **Install** button. On Windows, AgentOne closes while the update installs. Elsewhere, it restarts once installation finishes.
+
+Update notifications stay on screen until you dismiss them.
+
+### Turn Off Automatic Updates
+
+Turn off **Automatically download and install updates** in `Settings` -> `Help & Updates`. AgentOne still checks for updates and shows a notification with an **Update** button when a new version is available. Nothing is downloaded until you click it.
 
 ## Check for Updates Manually
 
 1. Open `Settings` -> `Help & Updates`.
 2. Under **App**, click **Check Now**.
-3. If an update is available, click **Download & Install**.
+3. If an update is available, AgentOne downloads it and shows the progress. If you've turned off automatic updates, click **Download & Install** first.
+4. When the download finishes, click **Restart Now** or **Install**.
+
+If an update fails, AgentOne shows the error message and a **Try Again** button.
 
 ![The Help & Updates section showing the current version, update status, Model List, and Help links.](/images/docs/settings/help-and-updates.png)
 
 ## Installs That Update Themselves Elsewhere
 
-Some installs are kept up to date by your system instead of by AgentOne. In that case, `Help & Updates` says **Automatic updates disabled** and **Update AgentOne through your software manager instead**.
+Some installs are kept up to date by your system instead of by AgentOne. In that case, `Help & Updates` says **Automatic updates disabled** and **Update AgentOne through your software manager instead**, and the **Automatically download and install updates** setting is hidden.
 
 | Installed from  | How to update                                 |
 | --------------- | --------------------------------------------- |
@@ -30,11 +41,11 @@ Some installs are kept up to date by your system instead of by AgentOne. In that
 
 ## What's New
 
-After an update, AgentOne shows a small **Updated** message in the corner of the window. For bigger releases, it has a **What's new** button that opens a blog post about the release.
+After an update, AgentOne shows a small **Updated** message in the corner of the window. For releases with a blog post, it has a **What's new** button that opens it.
 
-![The Updated to v1.3.1 message with a What's new button.](/images/docs/installation/updated.png)
+![The Updated to v1.3.2 message with a What's new button.](/images/docs/installation/updated.png)
 
-To read about earlier releases, go to `Settings` -> `Help & Updates` and click **See what's new on the blog**, or open the [AgentOne blog](https://www.agent-one.dev/blog). Every release is also listed on [GitHub](https://github.com/The-Best-Codes/agent-one/releases).
+To read about the version you're running, go to `Settings` -> `Help & Updates` and click **What's New** next to your version number. For earlier releases, open the [AgentOne blog](https://www.agent-one.dev/blog). Every release is also listed on [GitHub](https://github.com/The-Best-Codes/agent-one/releases).
 
 ## Uninstalling AgentOne
 
